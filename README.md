@@ -26,7 +26,7 @@ This repository went through three stages. Each one is kept, so the path can be 
 | Not part of the spike | Accepted write-offs and refunds are posted to the settlement ledger exactly once (idempotency key per bank line, retried while pending) | E2A typed outcomes; settlement adjustments API |
 | Deployed to one AWS region (ap-south-1) | Terraform tested with a mock provider and **applied to a local moto server in CI**, then smoke-tested through the real Lambda handler | A2C-generated AWS landing zone |
 
-## Google Cloud (free tier) — hub design note GCP-01
+## Google Cloud — hub design note GCP-01
 
 The same service runs on Google Cloud next to AWS; the cloud is chosen by configuration, not code:
 
@@ -38,9 +38,9 @@ The same service runs on Google Cloud next to AWS; the cloud is chosen by config
 | Schedule | EventBridge → Lambda | Cloud Scheduler → `POST /jobs/scheduled` |
 | Compute | Lambda | Cloud Run, scale to zero, one instance |
 
-On Cloud Run, IAM verifies every caller's Google ID token and the service reads it (`E2A_IDENTITY_SOURCE=gcp_cloud_run`, E2A v1.11.0): the deployment grants each caller, person or service, the tenant and its roles (`identity_subject_roles` in `infra/gcp`), and calls to settlement-service carry this service's own ID token. The triage agent's model follows `E2A_PROVIDER_PROFILE`: the simulated model by default, or Gemini through the Gemini Developer API's free tier (`gemini_api`; the image built with `--build-arg POETRY_EXTRAS=gemini`).
+On Cloud Run, IAM verifies every caller's Google ID token and the service reads it (`E2A_IDENTITY_SOURCE=gcp_cloud_run`, E2A v1.11.0): the deployment grants each caller, person or service, the tenant and its roles (`identity_subject_roles` in `infra/gcp`), and calls to settlement-service carry this service's own ID token. The triage agent's model follows `E2A_PROVIDER_PROFILE`: the simulated model by default, or Gemini through the Gemini Developer API (`gemini_api`; the image built with `--build-arg POETRY_EXTRAS=gemini`).
 
-`RECON_STATE_BACKEND=firestore` selects Firestore; `PUBSUB_LINES_TOPIC` and `GOOGLE_CLOUD_PROJECT` select Pub/Sub. The values in [`deploy/gcp/binding.vars`](deploy/gcp/binding.vars) are placeholders (a deployment's real values are kept outside the repository). **Verified in the cloud on 25 November 2026:** the service ran on Cloud Run in a real free-tier project; a statement of two lines crossed Pub/Sub and was decided asynchronously (one matched, one exception), and the GenAI assistant read both through the service routes; billing stayed at 0.00. CI runs every test a second time on the Firestore emulator and plans `infra/gcp` against a mock provider.
+`RECON_STATE_BACKEND=firestore` selects Firestore; `PUBSUB_LINES_TOPIC` and `GOOGLE_CLOUD_PROJECT` select Pub/Sub. The values in [`deploy/gcp/binding.vars`](deploy/gcp/binding.vars) are placeholders (a deployment's real values are kept outside the repository). **Verified in the cloud on 25 November 2026:** the service ran on Cloud Run in a real Google Cloud project; a statement of two lines crossed Pub/Sub and was decided asynchronously (one matched, one exception), and the GenAI assistant read both through the service routes. CI runs every test a second time on the Firestore emulator and plans `infra/gcp` against a mock provider.
 
 ## The project
 

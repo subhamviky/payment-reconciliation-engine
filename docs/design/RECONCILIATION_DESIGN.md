@@ -240,14 +240,14 @@ The timings fit together:
 
 A managed provider replaces it by profile: the factory is the swap point, and the agent reaches the model only through `config['llm_service']`. No code changes. The managed providers' design documents describe what each provider adds or changes.
 
-### 5.8 Deployment on Google Cloud, free tier (status: verified, 25 November 2026)
+### 5.8 Deployment on Google Cloud (status: verified, 25 November 2026)
 
-Reconciliation also runs in the Google Cloud trial project of the GenAI landscape (hub design note GCP-01), selected by `infra/gcp` and the service's Firestore repository; AWS remains the reference deployment above. Billing for 1 to 25 November was ₹0.00 of ₹28,569.00.
+Reconciliation also runs in the Google Cloud project of the GenAI landscape (hub design note GCP-01), selected by `infra/gcp` and the service's Firestore repository; AWS remains the reference deployment above.
 
 | Resource (`reconciliation-service/infra/gcp`) | Purpose |
 |---|---|
 | Cloud Run service, 1 vCPU, scaled to zero, CPU only during requests, never public | the API and the push endpoint |
-| Firestore (the project's one free `(default)` database; the service's collections) | lines, exceptions, claims and the lease, through `FirestoreReconRepository` (a match is one transaction) |
+| Firestore (the project's `(default)` database; the service's collections) | lines, exceptions, claims and the lease, through `FirestoreReconRepository` (a match is one transaction) |
 | Pub/Sub topic `recon-bank-lines`, push subscription (its own invoker account), dead-letter topic and subscription | bank lines arrive as messages; `PubSubPushDelivery` (E2A v1.10.0) feeds `IdempotentConsumer`, so Cloud Run needs no always-on worker |
 | Cloud Scheduler job `recon-scheduled` | the scheduled run, including a pull of the dead-letter subscription: only what never took effect is replayed |
 | Service accounts `recon-app`, `recon-push`, `recon-scheduler` | runtime (`datastore.user`, publisher on its topics), the push invoker, the scheduler invoker |

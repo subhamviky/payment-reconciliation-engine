@@ -19,7 +19,7 @@
     "reconciliation-service/src/reconciliation_service/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reconciliation-service/src/reconciliation_service/agents/exception_triage_agent.py": "c3272a377d142c606f1622457ad8992171800a83f5d49ea2456b786a513f2fe5",
     "reconciliation-service/src/reconciliation_service/config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "reconciliation-service/src/reconciliation_service/generated/nfr.py": "78e93a234ba7bb3d6bfd3ec829e7f046a01de46703684112eb3d76bb47ba53d3",
+    "reconciliation-service/src/reconciliation_service/generated/nfr.py": "d57fc49ec9c6b862dd8222a37a1eda5e8341b55b8064d7e4873df1411fe53dfa",
     "reconciliation-service/src/reconciliation_service/generated/observability.py": "b251c5b672d6ad5eb5428133b9d9cab2d1b34e8454ca7a8c7212676e4b667e5d",
     "reconciliation-service/src/reconciliation_service/generated/service.py": "8549ad5c91052c65512552e7ac91af76e7de7788b263ddd603b129a1f162932e",
     "reconciliation-service/src/reconciliation_service/lambda_entry.py": "ad71ba73eb7629286a67fcc11ab45f1cfd576593281b8b5c8750e63732929e48",
@@ -30,6 +30,7 @@
     "reconciliation-service/src/reconciliation_service/settings.py": "63c63a183301a45c145282c777f3f48c0461f78d0455c6cb3cd61949e83c24de",
     "reconciliation-service/src/reconciliation_service/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reconciliation-service/tests/test_health.py": "df5a7bc75fd907a9e9ece9b438904b1cd91ea9ac4e2d42b2f04428c61b640ffa",
+    "reconciliation-service/tests/test_nfr_contract.py": "901d0703c3bfc5e02954784773ab2420609aca5b955723caa83967f8fb2d2d64",
     "reconciliation-service/tests/test_settings.py": "9bb30dd058bb58a5c303fe2425781ee7190bd87f43327ee42d2746d100ca575a"
   },
   "generator": "a2c-framework",

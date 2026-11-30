@@ -27,7 +27,7 @@ class HttpSettlementFeed:
                                headers={"X-Tenant-Id": tenant_id, **auth_headers(self._credentials, self._base + "/api/v1/events")})
             r.raise_for_status()
             return r.json()
-        return call_with_resilience(call, self._breaker, self._budget)
+        return call_with_resilience(call, self._breaker, self._budget, idempotent=True)   # GET
 
 
 def events_from(feed: Dict[str, Any]) -> List[Dict[str, Any]]:

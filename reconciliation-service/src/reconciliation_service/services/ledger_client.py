@@ -55,7 +55,7 @@ class HttpSettlementLedger:
                 raise RuntimeError(f"settlement-service answered {r.status_code}")   # not definitive
             return r
         try:
-            response = call_with_resilience(call, self._breaker, self._budget, retries=2)
+            response = call_with_resilience(call, self._breaker, self._budget, retries=2, idempotent=True)   # Idempotency-Key header
         except Exception as error:                                   # transport failure or 5xx after retries
             return {"outcome": "PENDING", "detail": str(error)}
         data = response.json() if response.content else {}

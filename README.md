@@ -58,6 +58,10 @@ The full HLD and LLD, with diagrams and a PDF copy, is in [`docs/design/`](docs/
 
 Verified in CI (`reconciliation-ci`) on every push: the test suite (DynamoDB and SQS mocked by moto), the contract drift check, Terraform `fmt`/`validate`/`test`, and `terraform apply` + smoke test + `destroy` against a moto server. The three projects also run together in the `landscape-demo` workflow of order-to-cash-agentic-ai. This is an architecture reference implementation: it has not been deployed to an AWS account, and it makes no production claims.
 
+## Skills
+
+An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](skills/explain-payment-variance/SKILL.md), turns this engine's matching rules into a reusable investigation procedure. It is proposed and not yet evaluated on an agent host; matching, claims and approval stay in the service and its tests.
+
 ## Branches and tags
 
 | Branch / tag | Purpose |

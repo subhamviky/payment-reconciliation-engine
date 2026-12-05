@@ -1,0 +1,45 @@
+# Links from each invariant to where it is enforced and which tests verify it.
+# The statement of each invariant is the table in the design document; this file holds no prose rule of its own.
+# tools/validate_specs.py checks that every ID in that table is here, that every link resolves, and that an
+# invariant without a test says why (gap).
+design_doc = "docs/design/RECONCILIATION_DESIGN.md"
+
+[[invariant]]
+id = "I-1"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/repository.py#transact_write_items", "reconciliation-service/src/reconciliation_service/services/repository_firestore.py#def match"]
+verified_by = ["reconciliation-service/tests/test_firestore_repository.py#test_concurrent_matches_of_one_item_have_exactly_one_winner", "reconciliation-service/tests/test_reconciliation_flow.py#test_concurrent_change_between_validation_and_execution", "reconciliation-service/tests/test_line_claims.py#test_a_line_matched_just_before_the_invocation_stopped_is_not_matched_twice"]
+
+[[invariant]]
+id = "I-2"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/repository.py#transact_write_items"]
+verified_by = ["reconciliation-service/tests/test_firestore_repository.py#test_a_match_is_one_transaction_and_a_stale_version_writes_nothing"]
+
+[[invariant]]
+id = "I-3"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/repository.py#attribute_not_exists"]
+verified_by = ["reconciliation-service/tests/test_reconciliation_flow.py#test_exact_match_and_redelivery", "reconciliation-service/tests/test_firestore_repository.py#test_ingestion_is_idempotent_and_reads_back_what_dynamodb_would"]
+
+[[invariant]]
+id = "I-4"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/repository.py#advance_cursor"]
+verified_by = ["reconciliation-service/tests/test_reconciliation_flow.py#test_poll_is_idempotent_and_keeps_a_durable_cursor", "reconciliation-service/tests/test_firestore_repository.py#test_exceptions_and_the_feed_cursor"]
+
+[[invariant]]
+id = "I-5"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/recon_service.py#def validate"]
+verified_by = ["reconciliation-service/tests/test_reconciliation_flow.py#test_agent_write_off_beyond_the_limit_is_refused_by_the_rules", "reconciliation-service/tests/test_reconciliation_flow.py#test_accept_revalidates_against_current_state", "reconciliation-service/tests/test_reconciliation_flow.py#test_invalid_model_output_falls_back_to_remittance"]
+
+[[invariant]]
+id = "I-6"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/ledger_client.py#Idempotency-Key"]
+verified_by = ["reconciliation-service/tests/test_ledger_postings.py#test_a_ledger_outage_is_pending_and_retried_with_the_same_key", "reconciliation-service/tests/test_ledger_postings.py#test_closing_it_again_with_the_same_adjustment_is_a_replay_and_another_adjustment_is_refused"]
+
+[[invariant]]
+id = "I-7"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/recon_service.py#lease"]
+verified_by = ["reconciliation-service/tests/test_line_claims.py#test_a_ledger_retry_while_another_run_holds_the_lease_posts_nothing"]
+
+[[invariant]]
+id = "I-8"
+enforced_by = ["reconciliation-service/src/reconciliation_service/services/line_consumer.py#class BankLineConsumer"]
+verified_by = ["reconciliation-service/tests/test_line_claims.py#test_a_line_whose_invocation_stopped_after_storing_it_is_finished_by_the_next_delivery", "reconciliation-service/tests/test_line_claims.py#test_the_same_line_id_with_other_content_is_a_conflict", "reconciliation-service/tests/test_lambda_entry.py#test_an_sqs_batch_is_settled_by_the_consumer_and_poison_goes_to_the_dlq"]

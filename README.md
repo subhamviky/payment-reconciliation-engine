@@ -58,6 +58,10 @@ The full HLD and LLD, with diagrams and a PDF copy, is in [`docs/design/`](docs/
 
 Verified in CI (`reconciliation-ci`) on every push: the test suite (DynamoDB and SQS mocked by moto), the contract drift check, Terraform `fmt`/`validate`/`test`, and `terraform apply` + smoke test + `destroy` against a moto server. The three projects also run together in the `landscape-demo` workflow of order-to-cash-agentic-ai. This is an architecture reference implementation: it has not been deployed to an AWS account, and it makes no production claims.
 
+## Specifications and agent guide
+
+[`AGENTS.md`](AGENTS.md) tells a coding agent or a new contributor which documents are authoritative, the rules for changes and the checks to run. The requirements are in [`docs/requirements/`](docs/requirements/REQUIREMENTS.md), the invariants in the [design document](docs/design/RECONCILIATION_DESIGN.md#42-invariants), and [`specs/`](specs/README.md) links each of them to the code and tests. `tools/validate_specs.py` runs in CI (`specs-ci`) and fails when a link breaks.
+
 ## Skills
 
 An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](skills/explain-payment-variance/SKILL.md), turns this engine's matching rules into a reusable investigation procedure. It is proposed: an initial activation check has been run, but the quality of its advice is not validated; matching, claims and approval stay in the service and its tests.

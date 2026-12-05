@@ -13,7 +13,7 @@ For coding agents and new contributors. This file is a map. It links to the auth
 | Why was it built this way? Security, operations | [docs/engineering/](docs/engineering/) |
 | Event and tool interfaces | [contracts/](contracts/) |
 | Which requirement or invariant is enforced where, and verified by which test? | [specs/](specs/README.md) |
-| Framework rules (lifecycle, idempotency, governed actions) | The E2A framework: [calibration principle](https://github.com/subhamviky/e2a-framework/blob/main/reference/calibration-principle.md) and its design documents |
+| Framework rules (lifecycle, idempotency, governed actions) | The E2A [engineering constitution](https://github.com/subhamviky/e2a-framework/blob/main/docs/constitution.md) (principles C-1 to C-9, each tied to its enforcement), the [calibration principle](https://github.com/subhamviky/e2a-framework/blob/main/reference/calibration-principle.md) and the framework design documents. Applications inherit these principles and may add their own; they may not weaken them. |
 
 The requirements file is a v1 baseline of the AWS build. The design document and README describe the current system, including the Google Cloud variant. If documents disagree, say so in your change and fix the documentation; do not pick silently.
 

@@ -29,7 +29,7 @@ description: Explain why a bank statement line did not match a settlement, and r
 5. **Separate facts from inference.** What the records show (amounts, statuses, ids) is verified and cited. A cause such as "probably a bank fee" is an inference: label it as one.
 6. **Do not turn a truncated search into "no match",** and do not choose between ambiguous candidates arbitrarily. Say the answer is not established and what would settle it.
 7. **Recommend one next action:** request remittance information; propose an adjustment (a write-off covers only a shortfall, within the policy limit, and needs a second person); hold for a duplicate decision; or escalate. Name the evidence behind it.
-8. **Say what is out of scope** when it applies: one line paying several items, partial payments carried forward, currency conversion and bank file parsing are not handled, and guessing at them is not allowed.
+8. **Say what is out of scope** when it applies: one open item paid by several bank lines (split payments), partial payments carried forward, currency conversion and bank file parsing are not handled, and guessing at them is not allowed.
 
 ## Boundaries
 - Read-only. This skill does not match, accept, post or approve anything. The matching transaction, its version conditions, the claim on each line and the policy validation own the state.
@@ -45,6 +45,6 @@ description: Explain why a bank statement line did not match a settlement, and r
 - [Governed agent design (E2A skill)](https://github.com/subhamviky/e2a-framework/blob/main/skills/design-governed-agent/SKILL.md)
 
 ## Evidence
-Proposed skill behavior (unvalidated). The matching rules and invariants are documented and tested in the service, and the same investigation is performed by the reference assistant on synthetic data; the skill itself has not yet been evaluated on an agent host.
+Proposed skill behavior (unvalidated). The matching rules and invariants are documented and tested in the service, and the same investigation is performed by the reference assistant on synthetic data; an initial activation check on one host and model has been run (see [the evaluation](../EVALUATION.md)), but the quality of the advice has not been validated.
 
 Example prompts that should activate it: "Why is this bank line unmatched?"; "This payment is short; what are the candidates?" Prompts that should not: "Post the write-off."; "Parse this bank file."

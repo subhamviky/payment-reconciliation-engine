@@ -60,7 +60,7 @@ Verified in CI (`reconciliation-ci`) on every push: the test suite (DynamoDB and
 
 ## Skills
 
-An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](skills/explain-payment-variance/SKILL.md), turns this engine's matching rules into a reusable investigation procedure. It is proposed and not yet evaluated on an agent host; matching, claims and approval stay in the service and its tests.
+An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](skills/explain-payment-variance/SKILL.md), turns this engine's matching rules into a reusable investigation procedure. It is proposed: an initial activation check has been run, but the quality of its advice is not validated; matching, claims and approval stay in the service and its tests.
 
 ## Branches and tags
 

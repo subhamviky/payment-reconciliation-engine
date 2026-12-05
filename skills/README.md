@@ -17,7 +17,7 @@ Related: the settlement skills ([`check-ledger-integrity`, `review-adjustment-re
 - No credentials, no service calls, no scripts.
 
 ## Evidence labels
-The skill states its evidence kind. It is currently **proposed skill behaviour (unvalidated)**; the activation checks will be recorded in `skills/EVALUATION.md`.
+The skill states its evidence kind. It is currently **proposed skill behaviour (unvalidated)**; an initial activation check is recorded in [EVALUATION.md](EVALUATION.md); the quality of the advice has not been validated.
 
 ## Install on Claude Code
 Claude Code reads skills from `.claude/skills/<name>/SKILL.md` or `~/.claude/skills/<name>/SKILL.md`, not from a repository-root `skills/` folder. Keep this folder as the single source and link it:

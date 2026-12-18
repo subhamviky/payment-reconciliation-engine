@@ -9,9 +9,13 @@
 | Project | `payment-reconciliation-engine` — service `reconciliation-service` |
 | Document type | Design Document (HLD + LLD) |
 | Author | Subham Gupta, Principal Platform Architect |
-| Source baseline | `subhamviky/payment-reconciliation-engine` `main` at `5d3a5f4`: `reconciliation-service/src` (18 modules with code, about 1,300 lines), `infra/*.tf`, `contracts/`, 12 test modules. Frameworks: E2A `v1.9.1` (`e2a-framework`), `e2a-adapters` 1.9.1 `[aws]`, `capability-oriented-dsa` `v0.3.0` |
+| Original design baseline | `subhamviky/payment-reconciliation-engine` `main` at `5d3a5f4`: `reconciliation-service/src` (18 modules with code, about 1,300 lines), `infra/*.tf`, `contracts/`, 12 test modules. Frameworks: E2A `v1.9.1` (`e2a-framework`), `e2a-adapters` 1.9.1 `[aws]`, `capability-oriented-dsa` `v0.3.0` |
 | Date | 21 November 2026 (E2A v1.9.1; first issue 16 November 2026) |
-| Status | Describes the code on `main`. Section 14 lists where the code and the original requirements differ. |
+| Status | Current release context follows. The original baseline and historical results remain tied to their revisions. |
+
+## Current implementation and release context
+
+The [reconciliation service manifest](../../reconciliation-service/pyproject.toml) pins E2A and adapter source v1.11.0, capability-oriented DSA v0.3.0 and optional managed providers v0.2.0. Matching remains deterministic and bounded. Model-assisted resolution can submit a proposal through the existing exception path. The application validates the proposal against the current state again at execution, and the settlement ledger remains authoritative for any financial posting. Adaptive finance conversation is a separate consumer with its own dependency set.
 
 ## 1. Introduction
 

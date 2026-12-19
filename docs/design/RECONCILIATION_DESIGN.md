@@ -15,7 +15,7 @@
 
 ## Current implementation and release context
 
-The [reconciliation service manifest](../../reconciliation-service/pyproject.toml) pins E2A and adapter source v1.11.0, capability-oriented DSA v0.3.0 and optional managed providers v0.2.0. Matching remains deterministic and bounded. Model-assisted resolution can submit a proposal through the existing exception path. The application validates the proposal against the current state again at execution, and the settlement ledger remains authoritative for any financial posting. Adaptive finance conversation is a separate consumer with its own dependency set.
+The [reconciliation service manifest](../../reconciliation-service/pyproject.toml) pins E2A and adapter source v1.18.0, capability-oriented DSA v0.3.0 and optional managed providers v0.2.7. Matching remains deterministic and bounded. Model-assisted resolution can submit a proposal through the existing exception path. The application validates the proposal against the current state again at execution, and the settlement ledger remains authoritative for any financial posting. Adaptive finance conversation is a separate consumer with its own dependency set.
 
 ## 1. Introduction
 

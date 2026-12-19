@@ -50,6 +50,12 @@ On Cloud Run, IAM verifies every caller's Google ID token and the service reads 
 
 **Its place in the landscape:** reads the event feed of [financial-settlement-platform](https://github.com/subhamviky/financial-settlement-platform) (its contract is vendored and checked for drift) and posts adjustments back to its ledger; [order-to-cash-agentic-ai](https://github.com/subhamviky/order-to-cash-agentic-ai) reports the open exceptions to finance users.
 
+## Shared framework capabilities
+
+The current service pins [E2A v1.18.0](https://github.com/subhamviky/e2a-framework/tree/v1.18.0) and optional managed providers v0.2.7. [`build_triage_llm`](reconciliation-service/src/reconciliation_service/services/llm.py) delegates provider-profile selection to `e2a.build_profile_llm`, while retaining reconciliation-specific simulation rules and lazy provider binding. Deterministic matching, exception policy, idempotency and posting authority remain unchanged; the service has no need for `PagedIndex`.
+
+[Current framework compatibility guide](https://github.com/subhamviky/e2a-framework/blob/main/docs/adaptive-compatibility.md).
+
 ## Design
 
 The full HLD and LLD, with diagrams and a PDF copy, is in [`docs/design/`](docs/design/RECONCILIATION_DESIGN.md).

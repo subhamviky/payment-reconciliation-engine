@@ -2,6 +2,10 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 19 December 2026
+### Changed
+- Pin E2A and adapters to v1.18.0 and optional managed providers to v0.2.7. `build_triage_llm` keeps its simulated rules and delegates profile selection to `e2a.build_profile_llm`.
+
 ## 28 November 2026
 ### Added
 - Engineering records (`docs/engineering/`).

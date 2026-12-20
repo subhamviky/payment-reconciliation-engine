@@ -2,7 +2,7 @@
 
 ### High-Level and Low-Level Design
 
-*This document describes `reconciliation-service`, the AWS service that proves the cash the settlement platform expects really arrived. It matches bank-statement lines (actual cash) against completed settlements (expected cash) with deterministic, bounded algorithms. It hands what it cannot match to an E2A agent that only proposes, and executes an accepted proposal only after re-validating it and writing it conditionally. The document covers the design from the requirements down to class contracts, as the code on `main` implements it. It follows the structure of the E2A, A2C and e2a-managed-providers design documents, and refers to them rather than repeating them.*
+*This document describes `reconciliation-service`, the cloud-neutral service (AWS DynamoDB/SQS or Google Cloud Firestore/Pub/Sub deployment options) that verifies the cash the settlement platform expects really arrived. It matches bank-statement lines (actual cash) against completed settlements (expected cash) with deterministic, bounded algorithms. It hands what it cannot match to an E2A agent that only proposes, and executes an accepted proposal only after re-validating it and writing it conditionally. The document covers the design from the requirements down to class contracts, as the code on `main` implements it. It follows the structure of the E2A, A2C and e2a-managed-providers design documents, and refers to them rather than repeating them.*
 
 | | |
 |---|---|

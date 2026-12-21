@@ -19,6 +19,7 @@ python = ">=3.12"
 "mangum" = ">=0.17"
 "httpx" = ">=0.27"
 "fastapi" = ">=0.111"
+"rapidfuzz" = ">=3.9"
 "uvicorn" = { version = ">=0.30", extras = ["standard"] }
 
 [tool.poetry.extras]

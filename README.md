@@ -83,3 +83,5 @@ An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](s
 | `main` | The completed project, built on the framework family. |
 | `spike/v1-original` · tag `spike-v1` | The architectural spike, frozen. `spike-v1` is the untouched snapshot. |
 | `aidlc/reconciliation-service` | The scaffold exactly as the AI-DLC pipeline generated it. |
+
+**What building it fed back:** A2C v1.2.0 proved `aidlc-build --upgrade` on the reconciliation service; A2C v1.7.0 made retries safe by default, so the ledger client declares its call idempotent. See [the services the AI-DLC pipeline scaffolded and what each changed](https://github.com/subhamviky/a2c-framework#used-to-build-the-finance-portfolio-and-what-each-build-changed).

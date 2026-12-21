@@ -1,12 +1,15 @@
 {
   "files": {
+    ".github/instructions/reconciliation-service.instructions.md": "f6285e10c95a250a0c213d2a466ea7a2823efba9c314381ca631b58653dfa3a5",
+    ".github/workflows/reconciliation-service-a2c-ci.yml": "938e8549e8d110c8ba97fa1a55e4a3f2f2d1ba76c3fbb71d2ba00a29a699cf27",
+    ".github/workflows/reconciliation-service-ci.yml": "f86815ae425a170ab0254990eed051c1d5f58966901ecb75c4bba93ef503bb82",
     "reconciliation-service/.devcontainer/devcontainer.json": "87639db81f60c262eb997cb8c2096a8cbbbcb8517bf5c1580055c461ef71b515",
     "reconciliation-service/.dockerignore": "68037e5d506c8e78f3e283483bf9f8129ad72e8a6b791fa6b43a5062941fa7e0",
     "reconciliation-service/.env.example": "d1f062d97df059121bbf77988f72d9b4cbd38367158cbf4c88549b42bd6e4c3d",
     "reconciliation-service/.gitattributes": "05ef65504fbba693a90ab3798e7a6ac91fbde811ef18d6bba09ee62db7d60c59",
-    "reconciliation-service/.github/workflows/a2c-ci.yml": "46d05f3159992026c803e6d8f3156d22baaa1ee3ac4f89f07e273609084fc512",
-    "reconciliation-service/.github/workflows/ci.yml": "d2b370974be6257e6ef134076ff01f75c3a460d5485cab2f3b510411875f461c",
     "reconciliation-service/.gitignore": "f0800dcf1de617ff2881419f8f054dc42ab49d3ab038f67f645d99baf642b018",
+    "reconciliation-service/AGENTS.md": "e188d67a1001999b557e42a173a46bc6f03c24b17c64a65c42d3971e4a356187",
+    "reconciliation-service/CLAUDE.md": "348c8ac1cb8fbedc0bb0e681ad8485098bfd42435358525a2a42d582b11a9a14",
     "reconciliation-service/Dockerfile": "0c16d49c9b821f6b76796e25fff5c15858a619b86e9ae26a5505189b0bd98c5b",
     "reconciliation-service/LICENSE": "e3b3050bdd43df6eb040321acf614e3e91e12fca713f2048170f43a6455a4915",
     "reconciliation-service/Makefile": "644f2bdedd1481bea2f901b87d695d74fcde512992bb30a54d3a3f3784453f14",
@@ -17,23 +20,83 @@
     "reconciliation-service/infra/tests/aws.tftest.hcl": "6ac82f803ec8c58609af601439c928f953ea044d8e0ea2363cb0a8b435a4e930",
     "reconciliation-service/pyproject.toml": "1da272cb16e61c8e8b7f83be986729ef4544e07f398e5484e63c8e543abe11e2",
     "reconciliation-service/src/reconciliation_service/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "reconciliation-service/src/reconciliation_service/agents/exception_triage_agent.py": "c3272a377d142c606f1622457ad8992171800a83f5d49ea2456b786a513f2fe5",
+    "reconciliation-service/src/reconciliation_service/agents/__init__.py": "a26fac8729dcadd29995ad56ff4b894bdb96d5796a31d0b61a5db92b8aee0cef",
+    "reconciliation-service/src/reconciliation_service/agents/exception_triage_agent.py": "1dfa1c595d6212fe65dcd8df17eed8bf9a620858ae843c2512e51167b7e0aee1",
     "reconciliation-service/src/reconciliation_service/config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reconciliation-service/src/reconciliation_service/generated/nfr.py": "d57fc49ec9c6b862dd8222a37a1eda5e8341b55b8064d7e4873df1411fe53dfa",
     "reconciliation-service/src/reconciliation_service/generated/observability.py": "b251c5b672d6ad5eb5428133b9d9cab2d1b34e8454ca7a8c7212676e4b667e5d",
-    "reconciliation-service/src/reconciliation_service/generated/service.py": "8549ad5c91052c65512552e7ac91af76e7de7788b263ddd603b129a1f162932e",
     "reconciliation-service/src/reconciliation_service/lambda_entry.py": "ad71ba73eb7629286a67fcc11ab45f1cfd576593281b8b5c8750e63732929e48",
     "reconciliation-service/src/reconciliation_service/main.py": "98b975cad4bcf7db19313fe4c8035853cdd42efeb70b7643a79b5e3c71e05a3a",
     "reconciliation-service/src/reconciliation_service/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reconciliation-service/src/reconciliation_service/routers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reconciliation-service/src/reconciliation_service/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reconciliation-service/src/reconciliation_service/services/bindings.py": "7aa8ed73349b03891a41b5149be5913a353f3dd39978c79fbe9a447f7d6dcd64",
+    "reconciliation-service/src/reconciliation_service/services/validation.py": "a38ef715b470c82232188fdbc1c9bee0b782b3936b4dcc3dda869d559a6f85b9",
     "reconciliation-service/src/reconciliation_service/settings.py": "63c63a183301a45c145282c777f3f48c0461f78d0455c6cb3cd61949e83c24de",
     "reconciliation-service/src/reconciliation_service/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reconciliation-service/src/reconciliation_service/tools/catalog.py": "3bc65c39c0da975746d6a80d2a5116b275013353327cb262e6dcf061792d76ce",
+    "reconciliation-service/tests/test_agents_contract.py": "23e182a577a1edfb90bcb7e7f43f4ecd879db1db481611fa03a5849290db6cdf",
+    "reconciliation-service/tests/test_bindings.py": "d40f9b28646daac77be2b9732dde42c272aa2faa26633271adbb9c0e492396ac",
+    "reconciliation-service/tests/test_conformance.py": "fdba6c66413ce60f90401347927d855323586132c05cd43375f9e5d1f8d9ab51",
     "reconciliation-service/tests/test_health.py": "df5a7bc75fd907a9e9ece9b438904b1cd91ea9ac4e2d42b2f04428c61b640ffa",
     "reconciliation-service/tests/test_nfr_contract.py": "901d0703c3bfc5e02954784773ab2420609aca5b955723caa83967f8fb2d2d64",
-    "reconciliation-service/tests/test_settings.py": "9bb30dd058bb58a5c303fe2425781ee7190bd87f43327ee42d2746d100ca575a"
+    "reconciliation-service/tests/test_settings.py": "eb667bcce33a210a3c8b62b93d0007eb38656cf8a4e21808af420ef9aa78fba3"
   },
   "generator": "a2c-framework",
+  "origins": {
+    ".github/instructions/reconciliation-service.instructions.md": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    ".github/workflows/reconciliation-service-a2c-ci.yml": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    ".github/workflows/reconciliation-service-ci.yml": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/AGENTS.md": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/CLAUDE.md": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/src/reconciliation_service/agents/__init__.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/src/reconciliation_service/services/bindings.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/src/reconciliation_service/services/validation.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/src/reconciliation_service/tools/catalog.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/tests/test_agents_contract.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/tests/test_bindings.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/tests/test_conformance.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    },
+    "reconciliation-service/tests/test_settings.py": {
+      "change_id": "chg-ae581f67",
+      "origin": "generated"
+    }
+  },
   "request": {
     "a2c_sdlc": {
       "enabled": true,
@@ -79,6 +142,7 @@
       "platform": "aws",
       "project_name": "reconciliation-service",
       "project_type": "fastapi_microservice",
+      "repository_layout": "monorepo",
       "runtime": "python",
       "runtime_version": "3.12",
       "source": "inline"
@@ -95,5 +159,5 @@
     },
     "tenant_id": "reconciliation"
   },
-  "version": "1.2.0"
+  "version": "1.9.1"
 }

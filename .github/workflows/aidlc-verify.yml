@@ -13,10 +13,10 @@ permissions:
 
 jobs:
   aidlc-verify:
-    # a2c-framework at the commit that adds aidlc-verify (unreleased; move to the release tag once tagged)
-    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@0128cf8e658cbc848b3787929c7d4f12a1ba56da
+    # a2c-framework v1.10.0, the release that adds aidlc-verify
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.10.0
     with:
       project: reconciliation-service
-      a2c_ref: 0128cf8e658cbc848b3787929c7d4f12a1ba56da
+      a2c_ref: v1.10.0
       allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
       allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}

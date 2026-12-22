@@ -1,6 +1,6 @@
 # ADR 0013: Every pull request runs the `aidlc-verify` gate; coding agents get standing context
 
-- **Status:** Proposed (in review with PR #39; the A2C version it needs is not yet released)
+- **Status:** Accepted (22 December 2026; A2C v1.10.0)
 - **Date:** 2026-12-21
 - **Deciders:** repository owner
 
@@ -21,4 +21,4 @@ C. `.github/workflows/aidlc-verify.yml` runs `aidlc-verify --project reconciliat
 - The gate and the test suite are both required; neither replaces the other.
 - Standing context is guidance; the gate is what enforces.
 - Field trial (21 December 2026, synthetic data): PR #39 held for the label, PR #40 passed, PR #41 (adds `rapidfuzz`) failed the gate as intended. This proves the rules on this repository, not the quality of any agent's changes.
-- The workflow is pinned to an A2C commit until A2C releases the gate; then re-pin to the tag (design backlog B-2).
+- The workflow is pinned to the A2C release tag (v1.10.0); a later A2C release is adopted by moving the pin in a pull request.

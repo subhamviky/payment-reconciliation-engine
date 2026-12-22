@@ -15,6 +15,7 @@ from ..models.records import Proposal
 from ..services.llm import AGENT_MARKER
 
 ALLOWED = ("MATCH", "MATCH_WITH_WRITE_OFF", "REFUND_DUPLICATE", "REQUEST_REMITTANCE")
+NEEDS_SETTLEMENTS = ("MATCH", "MATCH_WITH_WRITE_OFF")
 SAFE_DEFAULT = Proposal(action="REQUEST_REMITTANCE", rationale="fallback: ask the payer for remittance advice")
 
 
@@ -43,7 +44,8 @@ class ExceptionTriageAgent(BaseAgent):
             raise ValueError(f"unknown exception kind {state.get('kind')}")
 
     def _evaluate_output(self, response, state, ctx) -> float:
-        """Structured-output check: valid JSON, an allowed action, only known candidates."""
+        """Structured-output check: valid JSON, an allowed action, only known candidates, and the
+        shape the action needs. The rules still decide; a malformed proposal goes to _fallback."""
         text = (response or {}).get('text', '') if isinstance(response, dict) else str(response or '')
         try:
             proposal = Proposal.model_validate(json.loads(text))
@@ -52,6 +54,10 @@ class ExceptionTriageAgent(BaseAgent):
         known = {c['settlement_id'] for c in state['candidates']}
         if not set(proposal.settlement_ids) <= known:
             return 0.0
+        if proposal.action in NEEDS_SETTLEMENTS and not proposal.settlement_ids:
+            return 0.0                       # a match that names nothing: the safe default instead
+        if proposal.action == "REFUND_DUPLICATE" and state.get('kind') != 'DUPLICATE':
+            return 0.0                       # a refund only answers a duplicate payment
         state['proposal'] = proposal
         return 1.0
 

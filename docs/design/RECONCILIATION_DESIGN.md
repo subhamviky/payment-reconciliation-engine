@@ -369,7 +369,7 @@ Every state change is conditional, and only a lost condition is reported as `Fal
 |---|---|
 | `_apply_policy(state, ctx)` | A tenant is required (`PermissionError`); the kind must be UNMATCHED, AMBIGUOUS or DUPLICATE |
 | `_build_messages(state, ctx)` | A system message naming the allowed actions and the JSON shape; a user message with kind, detail, amount, currency, counterparty and candidates |
-| `_evaluate_output(response, state, ctx)` | Score 1.0 only for JSON that parses as a `Proposal` whose settlement ids are all candidates; it then sets `state['proposal']`. Otherwise 0.0. |
+| `_evaluate_output(response, state, ctx)` | Score 1.0 only for JSON that parses as a `Proposal` whose settlement ids are all candidates, that names at least one settlement for `MATCH` and `MATCH_WITH_WRITE_OFF`, and that proposes `REFUND_DUPLICATE` only for a `DUPLICATE` exception; it then sets `state['proposal']`. Otherwise 0.0, and `_fallback` proposes a remittance request. The rules in `validate` still decide every proposal that passes. |
 | `_fallback`, `_handle_error` | `SAFE_DEFAULT` = `REQUEST_REMITTANCE` |
 
 The service runs it with `min_confidence` 0.5 and `max_latency` 5 s, and idempotency key `line_id`.

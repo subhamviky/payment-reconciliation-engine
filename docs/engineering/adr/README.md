@@ -18,4 +18,4 @@ Template: [`0000-template.md`](0000-template.md).
 | [0010](0010-one-tenant-per-deployment-recon-tenant.md) | One tenant per deployment (`RECON_TENANT`) | Accepted (limitation) |
 | [0011](0011-dead-letters-are-confirmed-against-store.md) | Dead letters are confirmed against the store before they are replayed | Accepted |
 | [0012](0012-aws-is-reference-deployment-google-cloud-is.md) | AWS is the reference deployment; Google Cloud is a second binding of the same code | Accepted |
-| [0013](0013-every-pull-request-runs-the-aidlc-verify-gate.md) | Every pull request runs the `aidlc-verify` gate; coding agents get standing context | Proposed |
+| [0013](0013-every-pull-request-runs-the-aidlc-verify-gate.md) | Every pull request runs the `aidlc-verify` gate; coding agents get standing context | Accepted |

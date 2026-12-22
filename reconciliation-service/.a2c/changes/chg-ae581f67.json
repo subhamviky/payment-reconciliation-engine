@@ -1,0 +1,101 @@
+{
+  "base_commit": "0780dac7b5f0797fe7207dff91670b8a38dfdb7d",
+  "created_at": "2026-12-21T17:35:14Z",
+  "developer": {
+    "email": "noreply@anthropic.com",
+    "name": "Claude",
+    "source": "git-config"
+  },
+  "files": [
+    {
+      "after": "f6285e10c95a250a0c213d2a466ea7a2823efba9c314381ca631b58653dfa3a5",
+      "before": null,
+      "path": ".github/instructions/reconciliation-service.instructions.md"
+    },
+    {
+      "after": "938e8549e8d110c8ba97fa1a55e4a3f2f2d1ba76c3fbb71d2ba00a29a699cf27",
+      "before": null,
+      "path": ".github/workflows/reconciliation-service-a2c-ci.yml"
+    },
+    {
+      "after": "f86815ae425a170ab0254990eed051c1d5f58966901ecb75c4bba93ef503bb82",
+      "before": null,
+      "path": ".github/workflows/reconciliation-service-ci.yml"
+    },
+    {
+      "after": "e188d67a1001999b557e42a173a46bc6f03c24b17c64a65c42d3971e4a356187",
+      "before": null,
+      "path": "reconciliation-service/AGENTS.md"
+    },
+    {
+      "after": "348c8ac1cb8fbedc0bb0e681ad8485098bfd42435358525a2a42d582b11a9a14",
+      "before": null,
+      "path": "reconciliation-service/CLAUDE.md"
+    },
+    {
+      "after": "a26fac8729dcadd29995ad56ff4b894bdb96d5796a31d0b61a5db92b8aee0cef",
+      "before": null,
+      "path": "reconciliation-service/src/reconciliation_service/agents/__init__.py"
+    },
+    {
+      "after": "7aa8ed73349b03891a41b5149be5913a353f3dd39978c79fbe9a447f7d6dcd64",
+      "before": null,
+      "path": "reconciliation-service/src/reconciliation_service/services/bindings.py"
+    },
+    {
+      "after": "a38ef715b470c82232188fdbc1c9bee0b782b3936b4dcc3dda869d559a6f85b9",
+      "before": null,
+      "path": "reconciliation-service/src/reconciliation_service/services/validation.py"
+    },
+    {
+      "after": "3bc65c39c0da975746d6a80d2a5116b275013353327cb262e6dcf061792d76ce",
+      "before": null,
+      "path": "reconciliation-service/src/reconciliation_service/tools/catalog.py"
+    },
+    {
+      "after": "23e182a577a1edfb90bcb7e7f43f4ecd879db1db481611fa03a5849290db6cdf",
+      "before": null,
+      "path": "reconciliation-service/tests/test_agents_contract.py"
+    },
+    {
+      "after": "d40f9b28646daac77be2b9732dde42c272aa2faa26633271adbb9c0e492396ac",
+      "before": null,
+      "path": "reconciliation-service/tests/test_bindings.py"
+    },
+    {
+      "after": "fdba6c66413ce60f90401347927d855323586132c05cd43375f9e5d1f8d9ab51",
+      "before": null,
+      "path": "reconciliation-service/tests/test_conformance.py"
+    },
+    {
+      "after": "eb667bcce33a210a3c8b62b93d0007eb38656cf8a4e21808af420ef9aa78fba3",
+      "before": "9bb30dd058bb58a5c303fe2425781ee7190bd87f43327ee42d2746d100ca575a",
+      "path": "reconciliation-service/tests/test_settings.py"
+    }
+  ],
+  "id": "chg-ae581f67",
+  "kind": "upgrade",
+  "plan": {
+    "no_longer_generated": [
+      "reconciliation-service/.github/workflows/a2c-ci.yml",
+      "reconciliation-service/.github/workflows/ci.yml",
+      "reconciliation-service/src/reconciliation_service/generated/service.py"
+    ],
+    "version": {
+      "file": "pyproject.toml",
+      "from": "0.1.0",
+      "to": "0.1.0"
+    },
+    "yours": [
+      "reconciliation-service/src/reconciliation_service/agents/exception_triage_agent.py"
+    ]
+  },
+  "prompt": null,
+  "prompt_sha256": null,
+  "run": null,
+  "tooling": {
+    "a2c_framework": "1.9.1",
+    "model": "template"
+  },
+  "verification": {}
+}

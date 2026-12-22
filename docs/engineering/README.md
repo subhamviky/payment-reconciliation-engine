@@ -2,7 +2,7 @@
 
 | Area | Document |
 |---|---|
-| Decisions | [ADRs](adr/README.md) (12) |
+| Decisions | [ADRs](adr/README.md) (13) |
 | Learning from failure | [Post-incident reviews](postmortems/README.md) (the defect that mattered most, review 0003, was fixed here) |
 | Security | [Threat model](security/threat-model.md), [data classification](security/data-classification.md) |
 | Reliability | [SLOs](operations/slo-and-error-budget.md), [incident response](operations/incident-response.md), [disaster recovery](operations/disaster-recovery.md) |

@@ -5,7 +5,7 @@ from reconciliation_service.settings import MissingSettings, load_settings
 
 
 def test_all_settings_are_read():
-    assert set(load_settings({'TABLE_NAME': 'x', 'SETTLEMENT_API_URL': 'http://settlement-service.internal:8080', 'RECON_TENANT': 'acme'})) == {'RECON_TENANT', 'TABLE_NAME', 'SETTLEMENT_API_URL'}
+    assert set(load_settings({'TABLE_NAME': 'x', 'SETTLEMENT_API_URL': 'http://settlement-service.internal:8080', 'RECON_TENANT': 'acme'})) == {'TABLE_NAME', 'SETTLEMENT_API_URL', 'RECON_TENANT'}
 
 
 def test_missing_required_settings_are_named():

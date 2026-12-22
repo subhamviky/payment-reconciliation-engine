@@ -32,7 +32,9 @@ python tools/validate_specs.py                              # links between spec
 python -m unittest discover -s tools -p "test_validate_specs.py"
 python tools/validate_skills.py                             # if you touched skills/
 (cd reconciliation-service && poetry install && poetry run pytest -q && poetry run python -m e2a.conformance --strict src)
+aidlc-verify --project reconciliation-service --base origin/main   # the gate every pull request runs (needs a2c-framework installed)
 ```
+The gate fails a change to `.a2c/` records or dependency declarations unless a maintainer applies the `aidlc:regeneration` label, and a change to infrastructure unless they apply `aidlc:allow-infra`. Do not apply these labels yourself.
 Run only what your change touches, but `validate_specs.py` is cheap and should always pass.
 
 ## Known gaps

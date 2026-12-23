@@ -10,7 +10,11 @@
 
 > **Renamed** from `aws-reconciliation-engine` on 24 November 2026: the engine is cloud-neutral (AWS, and Google Cloud since hub design note GCP-01). The state before the change is tagged `pre-gcp-2026`. Old URLs redirect.
 
-<!-- design-docs-link -->**Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)<!-- /design-docs-link -->
+<!-- design-docs-link -->
+
+**Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)
+
+<!-- /design-docs-link -->
 
 ## From spike to frameworks to project
 

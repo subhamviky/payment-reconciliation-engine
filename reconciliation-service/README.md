@@ -46,7 +46,7 @@ reconciliation-service/
 ├── src/
 │   └── reconciliation_service/
 │       ├── models/      # Domain entities (E2A: AgentState / TypedDict)
-│       ├── services/    # Business logic  (E2A: BIMP / @Service)
+│       ├── services/    # Business logic  (E2A: @Service)
 │       ├── routers/     # API exposure    (E2A: OData Binding / @RestController)
 │       └── tools/       # MCP tools       (E2A: BaseToolService)
 ├── tests/
@@ -58,9 +58,9 @@ reconciliation-service/
 ## Architecture
 
 Follows E2A Clean Architecture layers:
-- **Data model:** Pydantic BaseModel (equivalent: CDS View Entity / JPA @Entity)
-- **Interface contract:** Abstract base classes (equivalent: BDEF / Java Interface)
-- **Business logic:** Service classes (equivalent: BIMP / @Service)
+- **Data model:** Pydantic BaseModel (equivalent: JPA @Entity)
+- **Interface contract:** Abstract base classes (equivalent: Java Interface)
+- **Business logic:** Service classes (equivalent: @Service)
 - **Exposure layer:** FastAPI APIRouter (equivalent: OData Service Binding / @RestController)
 
 ## Bank lines: exactly once, and dead letters reconciled

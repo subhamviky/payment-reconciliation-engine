@@ -4,6 +4,9 @@ Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit
 
 ## 24 December 2026
 ### Changed
+- Pin E2A to v1.22.0, its adapters to 1.14.0 (same tag) and optional managed providers to v0.4.1. No service code changed.
+- From the same releases, for the consumer: a result that the store cannot hold completes the message instead of blocking it, and an error for one message no longer stops the next ones.
+- A service token goes only to the exact scheme, host and port that is configured. A tool without a transport is refused instead of reporting a success, and retrieval needs a tenant.
 - Pin E2A to v1.20.2, its adapters to 1.13.1 (same tag) and optional managed providers to v0.3.3. No service code changed.
 - The DynamoDB and Firestore stores now recognise their own write when the database's answer was lost, so a saved write is not reported as a conflict. Each write stores one extra field; existing data needs no change.
 - From the same releases, for the consumer: a dead letter without a key or a tenant is not replayed any more. It stays in the dead-letter queue and is reported in `unresolved` on every run.

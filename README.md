@@ -68,7 +68,7 @@ On Cloud Run, IAM verifies every caller's Google ID token and the service reads 
 
 ## Shared framework capabilities
 
-The current service pins [E2A v1.20.2](https://github.com/subhamviky/e2a-framework/tree/v1.20.2) and optional managed providers v0.3.3. [`build_triage_llm`](reconciliation-service/src/reconciliation_service/services/llm.py) delegates provider-profile selection to `e2a.build_profile_llm`, while retaining reconciliation-specific simulation rules and lazy provider binding. Deterministic matching, exception policy, idempotency and posting authority remain unchanged; the service has no need for `PagedIndex`.
+The current service pins [E2A v1.22.0](https://github.com/subhamviky/e2a-framework/tree/v1.22.0) and optional managed providers v0.4.1. [`build_triage_llm`](reconciliation-service/src/reconciliation_service/services/llm.py) delegates provider-profile selection to `e2a.build_profile_llm`, while retaining reconciliation-specific simulation rules and lazy provider binding. Deterministic matching, exception policy, idempotency and posting authority remain unchanged; the service has no need for `PagedIndex`.
 
 [Current framework compatibility guide](https://github.com/subhamviky/e2a-framework/blob/main/docs/adaptive-compatibility.md).
 

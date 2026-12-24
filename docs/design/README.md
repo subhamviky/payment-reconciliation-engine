@@ -1,5 +1,9 @@
 # Design documents
 
+<!-- e2a-docs-link -->
+**Documentation:** [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/) · [Core manual (PDF)](https://github.com/subhamviky/e2a-docs/blob/main/pdf/E2A_Core_Manual.pdf)
+<!-- /e2a-docs-link -->
+
 | Document | PDF | Covers |
 |---|---|---|
 | [Reconciliation Engine — Design](RECONCILIATION_DESIGN.md) | [PDF](Reconciliation_Design_Document.pdf) | `reconciliation-service`: HLD (context, framework fit, AWS deployment, integration, identity, model access) and LLD (data, classes, contracts, sequences, states, failure model, configuration, verification, gaps) |

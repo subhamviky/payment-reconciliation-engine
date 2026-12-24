@@ -10,6 +10,12 @@
 
 > **Renamed** from `aws-reconciliation-engine` on 24 November 2026: the engine is cloud-neutral (AWS, and Google Cloud since hub design note GCP-01). The state before the change is tagged `pre-gcp-2026`. Old URLs redirect.
 
+<!-- e2a-docs-link -->
+
+**Framework documentation:** this project is built on E2A. [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/)
+
+<!-- /e2a-docs-link -->
+
 <!-- design-docs-link -->
 
 **Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)

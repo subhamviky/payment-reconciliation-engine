@@ -1,7 +1,7 @@
 # Reconciliation Engine — Design
 
 <!-- e2a-docs-link -->
-**Documentation:** [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/) · [Core manual (PDF)](https://github.com/subhamviky/e2a-docs/blob/main/pdf/E2A_Core_Manual.pdf)
+**Documentation:** [Enterprise-to-Agentic (E2A) Framework Documentation](https://subhamviky.github.io/e2a-docs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/) · [Core manual (PDF)](https://github.com/subhamviky/e2a-docs/blob/main/pdf/E2A_Core_Manual.pdf)
 <!-- /e2a-docs-link -->
 
 **Related concrete-agent investigation design:** [Concrete Agents — business case, HLD/LLD, verification and evidence limits](https://github.com/subhamviky/e2a-managed-providers/blob/main/docs/design/CONCRETE_AGENTS_DESIGN.md). The read-only synthetic invoice specialist illustrates evidence gathering and proposed discrepancy handling; this reconciliation service retains its own authoritative transaction, idempotency and posting invariants. No end-to-end agent-triggered financial posting is claimed.

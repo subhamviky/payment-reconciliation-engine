@@ -2,6 +2,10 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 28 December 2026
+### Changed
+- Pin E2A to v1.27.0, its adapters to 1.17.0 (same tag) and optional managed providers to v0.6.1. No service code changed.
+
 ## 24 December 2026
 ### Changed
 - Pin E2A to v1.22.0, its adapters to 1.14.0 (same tag) and optional managed providers to v0.4.1. No service code changed.

@@ -4,6 +4,8 @@
 
 **Reading paths by role:** [applied AI architect or specialist solutions architect, forward deployed or applied AI engineer, or agentic AI platform architect, including charges, settlement and payment platforms](https://github.com/subhamviky/enterprise-agentic-showcase/blob/main/docs/PORTFOLIO_ARCHITECTURE_AND_NAVIGATION.md#start-here-choose-a-reading-path) — one shared professional foundation, three routes through the repositories.
 
+**See it in action:** [follow one order from payment to a closed reconciliation exception](https://subhamviky.github.io/enterprise-agentic-showcase/payments-reconciliation/) (a recorded run on Google Cloud, synthetic data).
+
 > Proves that the cash the settlement platform says should arrive really arrived. Bank-statement
 > lines are matched against completed settlements with deterministic, bounded algorithms; what
 > cannot be matched becomes an exception that an AI agent triages and deterministic rules decide.

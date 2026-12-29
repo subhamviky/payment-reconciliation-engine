@@ -2,6 +2,13 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 29 December 2026
+### Changed
+- Pin E2A to v1.28.0 (its adapters stay at 1.17.0, from the same tag), optional managed providers to v0.7.0 and `capability-oriented-dsa` to v0.3.2. No service code changed.
+- From DSA v0.3.1 and v0.3.2, for the matcher: a sum over more than 28 digits is exact, and a search that a bound cut short always says so. Amounts of normal length match as before.
+- From managed providers v0.7.0, when the Gemini profile is used: e-mail addresses, card numbers and phone numbers are masked in log entries too. A numeric identifier of 13 to 19 digits can be masked with them.
+- The `aidlc-verify` and `aidlc-scaffold` workflows move to A2C v1.21.0. A label is now an allowance only when a maintainer who did not open the pull request set it after the last push.
+
 ## 28 December 2026
 ### Changed
 - Pin E2A to v1.27.0, its adapters to 1.17.0 (same tag) and optional managed providers to v0.6.1. No service code changed.

@@ -22,3 +22,10 @@ C. `.github/workflows/aidlc-verify.yml` runs `aidlc-verify --project reconciliat
 - Standing context is guidance; the gate is what enforces.
 - Field trial (21 December 2026, synthetic data): PR #39 held for the label, PR #40 passed, PR #41 (adds `rapidfuzz`) failed the gate as intended. This proves the rules on this repository, not the quality of any agent's changes.
 - The workflow is pinned to the A2C release tag (v1.10.0); a later A2C release is adopted by moving the pin in a pull request.
+
+## Update, 29 December 2026: A2C v1.21.0
+
+- The workflow moves from v1.10.0 to v1.21.0. It now needs `pull-requests: read`, because the gate asks GitHub who set a label, and when.
+- A label counts only when a maintainer who did not open the pull request set it after the last push. The repository variable `AIDLC_SOLE_MAINTAINER` is the exception for one person; it is not meant for normal use.
+- Code of the pull request (Maven, an install command) runs in a job of its own, `project-code`, with a token that only reads. The check to require is `aidlc-verify / verify`.
+- The records in `.a2c/` did not have to change.

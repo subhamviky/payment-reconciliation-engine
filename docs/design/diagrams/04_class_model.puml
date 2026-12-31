@@ -23,12 +23,12 @@ class ReconciliationService {
 }
 class Matcher {
   +decide(line, items): MatchDecision
-  +nearest(amount, items, count): list
+  +nearest(amount, open_item_list, count): list
 }
 class ReconRepository {
   +add_open_item / open_items / get_open_item
   +add_line / get_line / lines / set_line_status
-  +match(tenant, line, items, type, write_off): bool
+  +match(tenant, line, open_item_list, type, write_off): bool
   +put_exception / get_exception / exceptions
   +get_cursor / advance_cursor(old, new): bool
 }
@@ -38,6 +38,11 @@ class ExceptionTriageAgent {
   _evaluate_output(response, state, ctx): float
   _fallback(state, ctx)
   _handle_error(error, state, ctx)
+}
+class TriageState <<TypedDict>> {
+  tenant_id, kind, detail
+  line, candidates
+  proposal, errors
 }
 class BankLineConsumer {
   _tenant_of / _idempotency_key
@@ -52,6 +57,7 @@ IdempotentConsumer <|-- BankLineConsumer
 ReconciliationService --> ReconRepository
 ReconciliationService --> Matcher
 ReconciliationService --> ExceptionTriageAgent
+ExceptionTriageAgent ..> TriageState
 ReconciliationService --> HttpSettlementFeed
 ReconciliationService --> HttpSettlementLedger
 ReconciliationService --> DynamoDBIdempotencyStore : claims

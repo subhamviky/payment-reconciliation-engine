@@ -51,12 +51,12 @@ class ReconRepository:
         return DynamoDBLease(self.table, **kwargs)
 
     # ------------------------------------------------------------ open items
-    def add_open_item(self, tenant: str, item: OpenItem) -> bool:
+    def add_open_item(self, tenant: str, open_item: OpenItem) -> bool:
         """Idempotent: a settlement event delivered twice creates one open item."""
         try:
             self.table.put_item(
-                Item={"pk": f"OPEN#{tenant}#{item.account}", "sk": f"ITEM#{item.settlement_id}",
-                      **json.loads(item.model_dump_json())},
+                Item={"pk": f"OPEN#{tenant}#{open_item.account}", "sk": f"ITEM#{open_item.settlement_id}",
+                      **json.loads(open_item.model_dump_json())},
                 ConditionExpression="attribute_not_exists(pk)")
             return True
         except ClientError as e:
@@ -98,12 +98,12 @@ class ReconRepository:
                                UpdateExpression="SET #s = :s", ExpressionAttributeNames={"#s": "status"},
                                ExpressionAttributeValues={":s": status})
 
-    def match(self, tenant: str, line: BankLine, items: List[OpenItem], match_type: str,
+    def match(self, tenant: str, line: BankLine, open_item_list: List[OpenItem], match_type: str,
               write_off: Decimal = Decimal("0.00")) -> bool:
         """Match a line to one or more open items in ONE transaction. False when any
         item is no longer OPEN at its expected version, or the line is already matched."""
         actions = []
-        for item in items:
+        for item in open_item_list:
             actions.append({"Update": {
                 "TableName": self.table.name,
                 "Key": {"pk": f"OPEN#{tenant}#{item.account}", "sk": f"ITEM#{item.settlement_id}"},
@@ -121,7 +121,7 @@ class ReconRepository:
             "ExpressionAttributeNames": {"#s": "status"},
             "ExpressionAttributeValues": ({":matched": "MATCHED", ":received": "RECEIVED",
                                                  ":exception": "EXCEPTION", ":type": match_type,
-                                                 ":ids": [i.settlement_id for i in items],
+                                                 ":ids": [i.settlement_id for i in open_item_list],
                                                  ":wo": str(write_off)}),
         }})
         try:

@@ -75,10 +75,10 @@ class FirestoreReconRepository:
         return FirestoreLease(self.client, collection=f"{self.prefix}_e2a", **kwargs)
 
     # ------------------------------------------------------------ open items
-    def add_open_item(self, tenant: str, item: OpenItem) -> bool:
+    def add_open_item(self, tenant: str, open_item: OpenItem) -> bool:
         """Idempotent: a settlement event delivered twice creates one open item."""
-        return self._create(self._open.document(_id(tenant, item.account, item.settlement_id)),
-                            {"tenant": tenant, **json.loads(item.model_dump_json())})
+        return self._create(self._open.document(_id(tenant, open_item.account, open_item.settlement_id)),
+                            {"tenant": tenant, **json.loads(open_item.model_dump_json())})
 
     def open_items(self, tenant: str, account: str, currency: str) -> List[OpenItem]:
         docs = self._where(self._open, tenant, account=account)
@@ -105,29 +105,29 @@ class FirestoreReconRepository:
     def set_line_status(self, tenant: str, line_id: str, status: str) -> None:
         self._lines.document(_id(tenant, line_id)).set({"status": status}, merge=True)
 
-    def match(self, tenant: str, line: BankLine, items: List[OpenItem], match_type: str,
+    def match(self, tenant: str, line: BankLine, open_item_list: List[OpenItem], match_type: str,
               write_off: Decimal = Decimal("0.00")) -> bool:
         """Match a line to one or more open items in ONE transaction. False when any item is no
         longer OPEN at its expected version, or the line is already matched; nothing is written."""
         from google.cloud import firestore
-        item_refs = [self._open.document(_id(tenant, i.account, i.settlement_id)) for i in items]
+        item_refs = [self._open.document(_id(tenant, i.account, i.settlement_id)) for i in open_item_list]
         line_ref = self._lines.document(_id(tenant, line.line_id))
 
         @firestore.transactional
-        def run(transaction) -> bool:
+        def run(transaction: Any) -> bool:
             snaps = [ref.get(transaction=transaction) for ref in item_refs]       # every read before any write
             line_snap = line_ref.get(transaction=transaction)
-            for item, snap in zip(items, snaps):
+            for item, snap in zip(open_item_list, snaps):
                 data = snap.to_dict() if snap.exists else None
                 if not data or data.get("status") != "OPEN" or int(data.get("version", 0)) != item.version:
                     return False
             if not line_snap.exists or (line_snap.to_dict() or {}).get("status") not in ("RECEIVED", "EXCEPTION"):
                 return False
-            for item, ref in zip(items, item_refs):
+            for item, ref in zip(open_item_list, item_refs):
                 transaction.update(ref, {"status": "MATCHED", "version": item.version + 1,
                                          "matched_line": line.line_id})
             transaction.update(line_ref, {"status": "MATCHED", "match_type": match_type,
-                                          "matched_settlements": [i.settlement_id for i in items],
+                                          "matched_settlements": [i.settlement_id for i in open_item_list],
                                           "write_off": str(write_off)})
             return True
 
@@ -142,7 +142,7 @@ class FirestoreReconRepository:
                 snaps = [ref.get() for ref in item_refs]
                 taken = any(not (snap.exists and (snap.to_dict() or {}).get("status") == "OPEN"
                                  and int((snap.to_dict() or {}).get("version", 0)) == item.version)
-                            for item, snap in zip(items, snaps))
+                            for item, snap in zip(open_item_list, snaps))
                 line_snap = line_ref.get()
                 done = not line_snap.exists or (line_snap.to_dict() or {}).get("status") not in ("RECEIVED", "EXCEPTION")
                 if taken or done:
@@ -183,10 +183,10 @@ class FirestoreReconRepository:
 
     # --------------------------------------------------------------- helpers
     @staticmethod
-    def _create(ref, data: Dict[str, Any]) -> bool:
+    def _create(ref: Any, document_fields: Dict[str, Any]) -> bool:
         from google.api_core.exceptions import AlreadyExists, Conflict
         try:
-            ref.create(data)
+            ref.create(document_fields)
             return True
         except (AlreadyExists, Conflict):
             return False
@@ -200,6 +200,6 @@ class FirestoreReconRepository:
         return [d.to_dict() for d in query.stream()]
 
     @staticmethod
-    def _plain(data: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    def _plain(document_fields: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         """The stored record without the partition field, as the DynamoDB repository returns it."""
-        return {k: v for k, v in (data or {}).items() if k != "tenant"} or None
+        return {k: v for k, v in (document_fields or {}).items() if k != "tenant"} or None

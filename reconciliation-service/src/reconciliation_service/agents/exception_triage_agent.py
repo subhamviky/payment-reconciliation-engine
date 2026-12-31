@@ -8,10 +8,12 @@ deterministic controls authorize, execute and confirm).
 """
 import json
 import logging
+from typing import Any, Dict, List
 
-from e2a import BaseAgent
+from e2a import BaseAgent, RequestContext
 
 from ..models.records import Proposal
+from ..models.state import TriageState
 from ..services.llm import AGENT_MARKER
 
 ALLOWED = ("MATCH", "MATCH_WITH_WRITE_OFF", "REFUND_DUPLICATE", "REQUEST_REMITTANCE")
@@ -27,7 +29,7 @@ class ExceptionTriageAgent(BaseAgent):
     anything (design note C-01) and E2A v1.2's governance stages replace it."""
     agent_name = 'ExceptionTriageAgent'
 
-    def _build_messages(self, state, ctx) -> list:
+    def _build_messages(self, state: TriageState, ctx: RequestContext) -> List[Dict[str, str]]:
         line = state['line']
         lines = [f"Exception: {state['kind']}", f"Detail: {state['detail']}",
                  f"Line amount: {line['amount']}", f"Line currency: {line['currency']}",
@@ -37,13 +39,13 @@ class ExceptionTriageAgent(BaseAgent):
                                               f'{{"action", "settlement_ids", "rationale"}}; action is one of {", ".join(ALLOWED)}.'},
                 {'role': 'user', 'content': '\n'.join(lines)}]
 
-    def _apply_policy(self, state, ctx) -> None:
+    def _apply_policy(self, state: TriageState, ctx: RequestContext) -> None:
         if not ctx.tenant_id:
             raise PermissionError('a tenant is required')
         if state.get('kind') not in ('UNMATCHED', 'AMBIGUOUS', 'DUPLICATE'):
             raise ValueError(f"unknown exception kind {state.get('kind')}")
 
-    def _evaluate_output(self, response, state, ctx) -> float:
+    def _evaluate_output(self, response: Any, state: TriageState, ctx: RequestContext) -> float:
         """Structured-output check: valid JSON, an allowed action, only known candidates, and the
         shape the action needs. The rules still decide; a malformed proposal goes to _fallback."""
         text = (response or {}).get('text', '') if isinstance(response, dict) else str(response or '')
@@ -61,11 +63,11 @@ class ExceptionTriageAgent(BaseAgent):
         state['proposal'] = proposal
         return 1.0
 
-    def _fallback(self, state, ctx):
+    def _fallback(self, state: TriageState, ctx: RequestContext) -> Dict[str, Any]:
         state['proposal'] = SAFE_DEFAULT
         return {'text': SAFE_DEFAULT.model_dump_json(), 'degraded': True}
 
-    def _handle_error(self, error, state, ctx):
+    def _handle_error(self, error: Exception, state: TriageState, ctx: RequestContext) -> TriageState:
         logging.error(f'[{self.agent_name}] {error}')
         state.setdefault('errors', []).append(str(error))
         state['proposal'] = SAFE_DEFAULT

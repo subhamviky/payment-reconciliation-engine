@@ -2,6 +2,11 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 31 December 2026
+### Added
+- `reconciliation-service/coding_convention.toml` (`e2a-default`, `warn`) and the rules of the [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) in `AGENTS.md`, the README and the design document. No service code changed, and nothing is checked against the convention yet.
+- `tests/test_stored_contracts.py`: stored keys, document ids, field names, idempotency keys, the bank line fingerprint and the triage agent's state fields, compared with literal values.
+
 ## 29 December 2026
 ### Changed
 - Pin E2A to v1.28.0 (its adapters stay at 1.17.0, from the same tag), optional managed providers to v0.7.0 and `capability-oriented-dsa` to v0.3.2. No service code changed.

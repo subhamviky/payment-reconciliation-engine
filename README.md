@@ -86,6 +86,10 @@ Verified in CI (`reconciliation-ci`) on every push: the test suite (DynamoDB and
 
 [`AGENTS.md`](AGENTS.md) tells a coding agent or a new contributor which documents are authoritative, the rules for changes and the checks to run. The requirements are in [`docs/requirements/`](docs/requirements/REQUIREMENTS.md), the invariants in the [design document](docs/design/RECONCILIATION_DESIGN.md#42-invariants), and [`specs/`](specs/README.md) links each of them to the code and tests. `tools/validate_specs.py` runs in CI (`specs-ci`) and fails when a link breaks.
 
+## How code is written here
+
+Work is spec first: a change of behaviour starts with its requirement or invariant and its test. Methods take request data as parameters (`ctx` and typed state), never from `self`, and names follow one convention, set in [`coding_convention.toml`](reconciliation-service/coding_convention.toml) (`e2a-default`, `warn`). The [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) applies to new and changed code; existing code is not renamed on the way. No check runs on it yet: the gate workflow here is pinned to a release that does not read the file.
+
 ## Skills
 
 An advisory, read-only [skill](skills/README.md), [`explain-payment-variance`](skills/explain-payment-variance/SKILL.md), turns this engine's matching rules into a reusable investigation procedure. It is proposed: an initial activation check has been run, but the quality of its advice is not validated; matching, claims and approval stay in the service and its tests.

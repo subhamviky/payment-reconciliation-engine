@@ -310,6 +310,12 @@ Open items of one account and currency are read with one query on `OPEN#<tenant>
 
 ![Figure 5 — Class model](images/04_class_model.png)
 
+### 7.3 How code is written
+
+New and changed code follows the E2A [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md): spec first, request data as parameters rather than on `self`, and the names set in `reconciliation-service/coding_convention.toml` (`e2a-default`, `warn`). The classes in Section 8 are described as they are on `main`; code that predates the standard is not renamed until it is changed.
+
+`tests/test_stored_contracts.py` fixes what stored data depends on, so that records written before a change are still read after it: record keys and field names, Firestore document ids, the bank line fingerprint, the ledger idempotency key and the triage agent's state fields.
+
 ## 8. Low-Level Design — Class Contracts
 
 ### 8.1 `ReconciliationService`
@@ -481,7 +487,7 @@ All `/api/v1` routes depend on `require_identity`: 401 or 403 when identity is c
 
 | Evidence | What it proves |
 |---|---|
-| `tests/` (55 test functions, 57 cases when run; DynamoDB and SQS mocked by moto) | Matching, duplicates, the full flow, accept races, ledger postings and retries, line claims (stopped invocations, concurrent deliveries), the Lambda handler (batch, poison, schedule, DLQ), identity at ingress, contracts, settings |
+| `tests/` (111 test functions, 126 cases collected; DynamoDB and SQS mocked by moto) | Stored keys, ids and field names, matching, duplicates, the full flow, accept races, ledger postings and retries, line claims (stopped invocations, concurrent deliveries), the Lambda handler (batch, poison, schedule, DLQ), identity at ingress, contracts, settings |
 | CI `reconciliation-service` | The tests, and E2A's conformance check in strict mode |
 | CI `contract-drift` | The vendored settlement contract equals the producer's `main` |
 | CI `terraform` | `fmt`, `validate`, `terraform test` with a mock provider |

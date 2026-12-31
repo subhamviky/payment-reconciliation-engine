@@ -17,6 +17,31 @@ For coding agents and new contributors. This file is a map. It links to the auth
 
 The requirements file is a v1 baseline of the AWS build. The design document and README describe the current system, including the Google Cloud variant. If documents disagree, say so in your change and fix the documentation; do not pick silently.
 
+## How code is written here
+Full standard: [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md). Names for this service: [`coding_convention.toml`](reconciliation-service/coding_convention.toml).
+
+State
+- Pass request data through parameters: `ctx` (read-only) and a typed state. Never store it on `self`.
+- `self` holds only what belongs to the class for its whole life: clients, stores, limits, settings, locks.
+- Return one result. If a method handles several items, return `data`, `failed_keys` and `messages`.
+- At most five parameters besides `self` and `ctx`. Above that, use a typed state or a frozen dataclass.
+- Never rename an E2A hook parameter, a state field, or a stored or public name.
+
+Names
+- keys: `order_keys` | table: `order_list` | table by key: `orders_by_key`
+- structure: `order_state` or `order` | changed by the method: `order_draft` | context: `ctx`
+- output: `result.data`, `result.failed_keys`, `result.messages`
+- local: `total_amount` | class-wide: `self._limits` | constant: `MAX_ITEMS`
+- No single letters or generic names such as `data`, `raw` or `item` for parameters.
+
+Working order
+1. Read the requirement or invariant. If behaviour changes, change that text first and get it agreed.
+2. Write the code and the test, and link them in [`specs/`](specs/README.md).
+3. Update the README, design documents and changelog.
+4. Run the verify commands below.
+
+Existing code: apply this to what you add or change. Do not rename other code on the way.
+
 ## Rules for changes
 1. **Spec first.** Read the use case, rules and invariants your change touches. If behaviour changes, change the requirement or design document in the same change.
 2. **Never weaken an invariant.** I-1 to I-8 are not tuned per feature. An exception needs a new decision record and a changed invariant, reviewed by a person.

@@ -101,3 +101,9 @@ implemented_by = ["reconciliation-service/src/reconciliation_service/services/re
 id = "BR-13"
 acceptance = ["AC-11"]
 implemented_by = ["reconciliation-service/src/reconciliation_service/services/recon_service.py#def accept"]
+
+[[requirement]]
+id = "BR-14"
+acceptance = ["AC-19"]
+invariants = ["I-4", "I-6"]
+implemented_by = ["reconciliation-service/src/reconciliation_service/services/recon_service.py#def poll_settlements", "reconciliation-service/src/reconciliation_service/services/recon_service.py#def retry_ledger_postings"]

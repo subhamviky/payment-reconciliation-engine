@@ -11,9 +11,10 @@ scheduled ledger retry runs under a DynamoDB lease, so two runs never post at on
 """
 import logging
 import os
+from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from e2a import BaseDistributedLock, BaseIdempotencyStore, InMemoryBroker
 from e2a_simulated_llm import SimulatedLLMService
@@ -24,7 +25,7 @@ from ..models.state import TriageState
 from .ledger_client import SettlementLedger, adjustment_request
 from .matching import Matcher, duplicate_of
 from .repository import ReconRepository
-from .settlement_client import SettlementFeed, events_from
+from .settlement_client import SettlementFeed
 
 
 class ProposalRejected(Exception):
@@ -49,6 +50,20 @@ class LineConflict(Exception):
 
 
 logger = logging.getLogger("reconciliation_service")
+
+
+@dataclass(frozen=True)
+class RunResult:
+    """What a run over several items did (BR-14): `data` counts the items it completed."""
+    data: int
+    failed_keys: Tuple[str, ...] = ()
+    messages: Tuple[str, ...] = ()
+
+
+def run_report(field: str, result: RunResult) -> Dict[str, Any]:
+    """The answer of a run: the count under `field`, and the failures only when there are any."""
+    failures = {"failed_keys": list(result.failed_keys), "messages": list(result.messages)} if result.failed_keys else {}
+    return {field: result.data, **failures}
 
 # The claim lease outlives any live invocation (Lambda timeout 30 s) and has expired by the time
 # SQS redelivers (visibility timeout 60 s), so a stopped invocation's line is taken over then.
@@ -77,14 +92,24 @@ class ReconciliationService:
         self.agent = ExceptionTriageAgent()
 
     # ------------------------------------------------- expected cash (feed)
-    def poll_settlements(self) -> int:
+    def poll_settlements(self) -> RunResult:
+        """Ingest the events after the cursor. One that fails does not stop the others (BR-14); the cursor
+        then stays, so the next run reads the page again (ingestion is idempotent, BR-1)."""
         position = self.repo.get_cursor(self.tenant)
         feed = self.feed.events_after(self.tenant, position)
-        ingested = sum(1 for e in events_from(feed) if self.ingest_settlement_event(e))
+        ingested, failed_keys, messages = 0, [], []
+        for item in feed.get("events", []):
+            try:
+                ingested += 1 if self.ingest_settlement_event(item["event"]) else 0
+            except Exception as error:
+                key = _event_key(item)
+                logger.error("settlement event %s not ingested: %s", key, type(error).__name__)
+                failed_keys.append(key)
+                messages.append(f"settlement event {key} not ingested: {type(error).__name__}")
         new_position = int(feed.get("next_after_sequence", position))
-        if new_position > position:
+        if new_position > position and not failed_keys:
             self.repo.advance_cursor(self.tenant, position, new_position)
-        return ingested
+        return RunResult(ingested, tuple(failed_keys), tuple(messages))
 
     def ingest_settlement_event(self, event: Dict) -> bool:
         if event["event_type"] != "settlement.completed":
@@ -293,25 +318,52 @@ class ReconciliationService:
         case.ledger_adjustment_id = result.get("adjustment_id") or case.ledger_adjustment_id
         self.repo.put_exception(self.tenant, case)
 
-    def retry_ledger_postings(self) -> int:
+    def retry_ledger_postings(self) -> RunResult:
         """Re-send every PENDING posting with its original idempotency key (scheduled). Runs under
-        a lease: a second run while one is posting returns 0 and posts nothing."""
+        a lease: a second run while one is posting returns 0 and posts nothing. A posting that fails
+        does not stop the others (BR-14) and is sent again by a later run under the same key (I-6)."""
         handle = self.lease.acquire(f"ledger-retry#{self.tenant}", LEDGER_RETRY_LEASE_SECONDS)
         if not handle:
             logger.info("ledger retry skipped: another run holds the lease")
-            return 0
+            return RunResult(0)
         try:
             pending = [c for c in self.repo.exceptions(self.tenant) if c.ledger_status == "PENDING"]
+            posted, failed_keys, messages = 0, [], []
             for case in pending:
-                self._post_to_ledger(case)
-            return sum(1 for c in pending if c.ledger_status == "POSTED")
+                try:
+                    self._post_to_ledger(case)
+                except Exception as error:
+                    logger.error("ledger posting of line %s failed: %s", case.line_id, type(error).__name__)
+                    failed_keys.append(case.line_id)
+                    messages.append(f"ledger posting of line {case.line_id} failed: {type(error).__name__}")
+                else:
+                    posted += 1 if case.ledger_status == "POSTED" else 0
+            return RunResult(posted, tuple(failed_keys), tuple(messages))
         finally:
             self.lease.release(handle)
+
+    # ----------------------------------------------------------- the schedule
+    def run_scheduled(self) -> Dict[str, Any]:
+        """The two runs of the schedule, on AWS and on Google Cloud; failures only when there are any."""
+        ingested, posted = self.poll_settlements(), self.retry_ledger_postings()
+        report: Dict[str, Any] = {"ingested": ingested.data, "ledger_posted": posted.data}
+        for name, result in (("ingest_failures", ingested), ("ledger_failures", posted)):
+            if result.failed_keys:
+                report[name] = {"failed_keys": list(result.failed_keys), "messages": list(result.messages)}
+        return report
 
     # ---------------------------------------------------------------- reads
     def exceptions(self, status: Optional[str] = None) -> List[ExceptionCase]:
         cases = self.repo.exceptions(self.tenant)
         return [c for c in cases if status is None or c.status == status]
+
+
+def _event_key(item: Any) -> str:
+    """The key a failed feed item is reported under: its event id, else its sequence number."""
+    try:
+        return str(item["event"]["event_id"])
+    except (KeyError, TypeError):
+        return f"sequence:{item.get('sequence') if isinstance(item, dict) else None}"
 
 
 def _plain(claim_result: Optional[Dict]) -> Optional[Dict]:

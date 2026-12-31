@@ -1,12 +1,13 @@
 # Test strategy: reconciliation-service
 
-Shared principles: [platform strategy](https://github.com/subhamviky/enterprise-finance-genai-assistant/blob/main/docs/engineering/testing/test-strategy.md). Layers here (111 test functions):
+Shared principles: [platform strategy](https://github.com/subhamviky/enterprise-finance-genai-assistant/blob/main/docs/engineering/testing/test-strategy.md). Layers here (115 test functions):
 
 | Layer | What it proves |
 |---|---|
 | Unit | the matcher (exact, FIFO, subset-sum, nearest), duplicate detection, `validate`, the consumer's claim states (duplicate, deferred, resumed, dead-lettered) |
 | Flow | a line from arrival to MATCHED or EXCEPTION; accept with re-validation and confirmation; `resolve` with an adjustment, including that it consumes the open item (the regression for review 0003) |
 | Stored contracts | record keys, document ids, field names, idempotency keys and the bank line fingerprint, written out as literals; records stored by an earlier version are accepted and replayed |
+| Partial runs | a failed settlement event or ledger posting does not stop the others, is reported by key, and keeps the feed cursor (BR-14) |
 | Lambda and contract | `lambda_entry.handler` with SQS batches; the settlement contract |
 | moto | DynamoDB and SQS mocked for the whole suite; the AWS stack applied to a moto server and smoke-tested |
 | Firestore | every test again with the Firestore repository on the emulator |

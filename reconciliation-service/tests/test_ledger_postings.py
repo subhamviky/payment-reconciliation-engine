@@ -76,10 +76,10 @@ def test_a_ledger_outage_is_pending_and_retried_with_the_same_key(service, feed,
     ledger.mode = "down"
     accepted = service.accept("L1")
     assert accepted["status"] == "RESOLVED" and accepted["ledger_status"] == "PENDING"
-    assert service.retry_ledger_postings() == 0                   # still down
+    assert service.retry_ledger_postings().data == 0              # still down
     ledger.mode = "ok"
-    assert service.retry_ledger_postings() == 1
-    assert service.retry_ledger_postings() == 0                   # nothing pending any more
+    assert service.retry_ledger_postings().data == 1
+    assert service.retry_ledger_postings().data == 0              # nothing pending any more
     assert len({c["key"] for c in ledger.calls}) == 1 and len(ledger.posted) == 1
     assert service.repo.get_exception(TENANT, "L1").ledger_status == "POSTED"
 
@@ -90,7 +90,7 @@ def test_a_refusal_by_the_ledger_is_recorded_and_not_retried(service, feed, ledg
     service.reconcile(line("L1", "247.50"))
     ledger.mode = "refuse"
     assert service.accept("L1")["ledger_status"] == "REFUSED"
-    assert service.retry_ledger_postings() == 0 and len(ledger.calls) == 1
+    assert service.retry_ledger_postings().data == 0 and len(ledger.calls) == 1
     assert "write-off limit" in service.repo.get_exception(TENANT, "L1").ledger_detail
 
 

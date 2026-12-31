@@ -12,8 +12,8 @@ from reconciliation_service.services.recon_service import ConcurrentChange, Prop
 def test_poll_is_idempotent_and_keeps_a_durable_cursor(service, feed):
     feed.completed("S1", "100.00")
     feed.completed("S2", "50.00", minutes=1)
-    assert service.poll_settlements() == 2
-    assert service.poll_settlements() == 0                      # nothing new after the cursor
+    assert service.poll_settlements().data == 2
+    assert service.poll_settlements().data == 0                      # nothing new after the cursor
     assert service.repo.get_cursor(TENANT) == 2
     assert service.ingest_settlement_event(feed.events[0]) is False   # replayed event: no second item
     assert len(service.repo.open_items(TENANT, ACCOUNT, "EUR")) == 2

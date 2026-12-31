@@ -7,8 +7,8 @@ Source: `reconciliation-service/src/reconciliation_service/routers/`. On Cloud R
 | Route | Responses |
 |---|---|
 | `POST /api/v1/statements` (array of `BankLine`) | 202 `{mode, results}`: `mode` is `sqs` (each result `QUEUED`) or `direct` (each result the outcome, `IN_PROGRESS` or `CONFLICT`) |
-| `POST /api/v1/settlements/poll` | `{ingested}`: pull the settlement feed into open items |
-| `POST /api/v1/ledger/retry` | `{posted}`: retry PENDING ledger postings |
+| `POST /api/v1/settlements/poll` | `{ingested}`: pull the settlement feed into open items; with `failed_keys` and `messages` when an event failed |
+| `POST /api/v1/ledger/retry` | `{posted}`: retry PENDING ledger postings; with `failed_keys` and `messages` when a posting failed |
 | `GET /api/v1/lines/{line_id}` | 200 the line (status, matched settlements) · 404 |
 | `GET /api/v1/exceptions?status=` | exception cases with candidates and the agent's proposal |
 | `POST /api/v1/exceptions/{line_id}/accept` | 200 · 422 refused by the rules · 409 concurrent change |

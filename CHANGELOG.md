@@ -4,6 +4,7 @@ Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit
 
 ## 31 December 2026
 ### Changed
+- **One failed item no longer stops a run** (BR-14). The settlement poll and the ledger retry finish the other items and report the failed keys with a message each; the feed cursor stays while an event of the page fails. Before, the first failure ended the run with an error: now the scheduled run succeeds, so watch the error log and the `ingest_failures` and `ledger_failures` of its answer. Without a failure the answers are as before.
 - The triage agent's run state is typed (`TriageState`), and its hooks have complete types. Names that did not follow the coding standard are renamed: `Matcher.nearest(open_item_list)`, `duplicate_of(line_list)`, both repositories' `add_open_item(open_item)` and `match(open_item_list)`, and four private helpers. No behaviour, stored key, field, API or event changed.
 - The `aidlc-verify` workflow moves to A2C v1.22.1, so the gate now checks changed Python functions against `coding_convention.toml` (`warn`). `aidlc-scaffold` stays on v1.21.0.
 

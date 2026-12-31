@@ -1,6 +1,6 @@
 # Requirements and user stories
 
-Business rules (BR-1 to BR-13) and use cases (UC-1 to UC-5) are traced in the design document, section 2. Stories with acceptance criteria that are tests:
+Business rules (BR-1 to BR-14) and use cases (UC-1 to UC-5) are traced in the design document, section 2. Stories with acceptance criteria that are tests:
 
 | # | As a... | I want... | So that... | Acceptance |
 |---|---|---|---|---|
@@ -11,5 +11,6 @@ Business rules (BR-1 to BR-13) and use cases (UC-1 to UC-5) are traced in the de
 | R5 | analyst | accepting an exception to post one adjustment | the ledger reflects the decision | the adjustment key `recon-<tenant>-<line_id>`; a ledger outage leaves it PENDING and retried |
 | R6 | other systems | to read lines and exceptions, and close an exception only on ledger evidence | no system closes on another's word | service routes with grants; `resolve` checks the ledger and consumes the open item |
 | R7 | operator | redelivery, crashes and dead letters handled | I do not repair by hand | claims, resumable handler, `reconcile` |
+| R8 | operator | one bad event or posting not to stop the rest of a run | the other items are not delayed | the failed keys are reported with a message each; the feed cursor stays until the page is ingested |
 
 Non-functional: private by default; one tenant per deployment. Out of scope: multi-currency matching, a user interface, multi-tenant deployments.

@@ -146,7 +146,7 @@ def test_a_ledger_retry_while_another_run_holds_the_lease_posts_nothing(service,
     service.repo.put_exception(TENANT, case)
 
     other_run = service.lease.acquire(f"ledger-retry#{TENANT}", 60)
-    assert service.retry_ledger_postings() == 0 and service.ledger.calls == []
+    assert service.retry_ledger_postings().data == 0 and service.ledger.calls == []
     service.lease.release(other_run)
-    assert service.retry_ledger_postings() == 1 and service.ledger.calls == [f"recon-{TENANT}-L1"]
+    assert service.retry_ledger_postings().data == 1 and service.ledger.calls == [f"recon-{TENANT}-L1"]
     assert service.lease.acquire(f"ledger-retry#{TENANT}", 60), "the run released its lease"

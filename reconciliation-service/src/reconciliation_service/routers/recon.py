@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 
 from ..models.records import BankLine, ExceptionCase
-from ..services.recon_service import ConcurrentChange, LedgerUnavailable, ProposalRejected
+from ..services.recon_service import ConcurrentChange, LedgerUnavailable, ProposalRejected, run_report
 
 from .identity import require_identity, service_identity
 
@@ -21,13 +21,13 @@ def submit_statement(lines: List[BankLine], request: Request) -> dict:
 
 @router.post("/settlements/poll")
 def poll_settlements(request: Request) -> dict:
-    return {"ingested": request.app.state.recon_service.poll_settlements()}
+    return run_report("ingested", request.app.state.recon_service.poll_settlements())
 
 
 @router.post("/ledger/retry")
 def retry_ledger(request: Request) -> dict:
     """Re-send pending write-off and refund postings now (the schedule does it every 5 minutes)."""
-    return {"posted": request.app.state.recon_service.retry_ledger_postings()}
+    return run_report("posted", request.app.state.recon_service.retry_ledger_postings())
 
 
 @router.get("/lines/{line_id}")

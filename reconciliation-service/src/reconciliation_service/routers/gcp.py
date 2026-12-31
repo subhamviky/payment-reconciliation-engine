@@ -46,7 +46,7 @@ async def pubsub_bank_line(request: Request) -> Response:
 @router.post("/jobs/scheduled")
 def scheduled(request: Request) -> dict:
     service = request.app.state.recon_service
-    result = {"ingested": service.poll_settlements(), "ledger_posted": service.retry_ledger_postings()}
+    result = service.run_scheduled()
     subscription = getattr(request.app.state, "pubsub_lines_subscription", None)
     if subscription:
         reconciled = BankLineConsumer(service, _broker(request), subscription, lock=service.lease) \

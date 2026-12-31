@@ -88,7 +88,7 @@ A model can help explain an exception, but it can be wrong: it may propose a wri
 
 | Requirement (hub `REQUIREMENTS.md`) | Design | Section |
 |---|---|---|
-| UC-1 Learn the expected cash; BR-1, BR-2 | `poll_settlements`, conditional open-item put, forward-only cursor | 8.1, 9.3 |
+| UC-1 Learn the expected cash; BR-1, BR-2, BR-14 | `poll_settlements`, conditional open-item put, forward-only cursor | 8.1, 9.3 |
 | UC-2 Submit a bank statement; BR-3 | `POST /statements` → SQS → `BankLineConsumer` under one claim per `line_id` | 8.4, 9.1 |
 | BR-4 Duplicate payment | `duplicate_of` with DSA `GROUP_BY_KEYS` | 8.2 |
 | BR-5, BR-6, BR-7 Candidates, order, bounded search | `Matcher.decide`: EXACT → FIFO → SUBSET (DSA `SUBSET_SUM`) | 8.2 |
@@ -322,14 +322,15 @@ New and changed code follows the E2A [coding standard](https://github.com/subham
 
 | Method | Contract |
 |---|---|
-| `poll_settlements() -> int` | Reads the cursor, fetches events after it, ingests each `settlement.completed`, advances the cursor conditionally from the position it read. Returns the number of new open items. |
+| `poll_settlements() -> RunResult` | Reads the cursor, fetches events after it, ingests each `settlement.completed`. An event that fails is logged and reported, and the others are ingested (BR-14). With no failure the cursor advances conditionally from the position it read; otherwise it stays. `data` is the number of new open items. |
 | `ingest_settlement_event(event) -> bool` | `settlement.completed` only: an open item for the payee account (`attribute_not_exists`). False for another type or a repeat. |
 | `reconcile(line) -> dict` | HTTP and local path: publishes the line on an in-process broker and settles it with the same `BankLineConsumer` and claim as an SQS delivery. Returns the outcome; a repeat after success returns `ALREADY_RECEIVED` with the stored outcome; raises `LineInProgress` (claim held) or `LineConflict` (same id, different content). |
 | `process_line(line) -> dict` | The effect of one line, under the consumer's claim. **Resumable:** if the line was already stored, it returns the stored outcome when there is one. Otherwise it checks for duplicates, decides with `Matcher`, and matches in one transaction or creates an exception. |
 | `outcome_of(line_id) -> dict?` | The stored outcome: MATCHED with its settlements, or EXCEPTION with the stored proposal; None if the line stopped before a decision. Used to resume and to confirm dead letters. |
 | `validate(line, case, proposal) -> (bool, reason)` | The deterministic authority, on **current** state. **Remittance request:** always allowed. **Refund:** a DUPLICATE only, and only after the original line is MATCHED. **MATCH:** every named item is OPEN, of this account and currency, and the total equals the line. **MATCH_WITH_WRITE_OFF:** exactly one item, and the difference is at most `write_off_limit` (5.00). |
 | `accept(line_id) -> dict` | **Refused** (`ProposalRejected`, 422) when there is no open exception, or when re-validation fails. **Executed** as below. The decision is stored before the ledger call. |
-| `retry_ledger_postings() -> int` | Under the lease `ledger-retry#<tenant>` (60 s): re-sends every PENDING posting unchanged. Returns 0 without posting if another run holds the lease. |
+| `retry_ledger_postings() -> RunResult` | Under the lease `ledger-retry#<tenant>` (60 s): re-sends every PENDING posting unchanged; one that fails does not stop the others (BR-14). `data` is the number posted, 0 without posting if another run holds the lease. |
+| `run_scheduled() -> dict` | Both runs for the schedule: `{ingested, ledger_posted}`, with `ingest_failures` and `ledger_failures` only when an item failed. |
 
 How `accept` executes each action:
 
@@ -405,7 +406,7 @@ The service runs it with `min_confidence` 0.5 and `max_latency` 5 s, and idempot
 | Route | Responses |
 |---|---|
 | `POST /api/v1/statements` (array of `BankLine`) | 202 `{mode, results}`. `mode` is `sqs` (each result `QUEUED`) or `direct` without `QUEUE_URL`. In `direct` mode each result is the outcome, `IN_PROGRESS` or `CONFLICT`. |
-| `POST /api/v1/settlements/poll` | `{ingested}` |
+| `POST /api/v1/settlements/poll` | `{ingested}`, with `failed_keys` and `messages` after a failed event |
 | `POST /api/v1/ledger/retry` | `{posted}` |
 | `GET /api/v1/lines/{line_id}` | 200 the line · 404 |
 | `GET /api/v1/exceptions?status=` | Exception cases |
@@ -419,7 +420,7 @@ All `/api/v1` routes depend on `require_identity`: 401 or 403 when identity is c
 | Event | Handling |
 |---|---|
 | SQS (`eventSource` `aws:sqs`) | `BankLineConsumer(service, SQSLambdaBatch(event)).consume(...)`. Retried and dead-lettered lines are logged; returns `batchItemFailures` (retried records only) |
-| EventBridge (`source` `aws.events`) | `poll_settlements()`, `retry_ledger_postings()`, then `reconcile` the DLQ under the service's lease; returns the three results |
+| EventBridge (`source` `aws.events`) | `run_scheduled()`, then `reconcile` the DLQ under the service's lease; returns the three results |
 | Anything else | The FastAPI app through Mangum |
 
 ## 9. Dynamic Behaviour

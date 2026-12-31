@@ -35,7 +35,7 @@ def handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
                                settled["decision"], settled["reason"])
         return batch.batch_item_failures()
     if event.get("source") == "aws.events":
-        result = {"ingested": service.poll_settlements(), "ledger_posted": service.retry_ledger_postings()}
+        result = service.run_scheduled()
         queue = _queue_name()
         if queue:                                             # the DLQ, under a lease (one run at a time)
             from e2a_adapters.aws import SQSBroker

@@ -78,6 +78,7 @@
 | BR-11 | **The rules authorize** (`validate`, against the current state): `REQUEST_REMITTANCE` is always allowed. `REFUND_DUPLICATE` only for a DUPLICATE. `MATCH` only if the items are OPEN, of this account and currency, and add up exactly. `MATCH_WITH_WRITE_OFF` only for exactly one such item and a difference of at most **5.00** (the write-off limit). A refused proposal is recorded with the reason and replaced by `REQUEST_REMITTANCE`. |
 | BR-12 | **Execution.** Accepting re-validates the stored proposal against the state at that moment (`422` if refused), executes it with the conditional transaction of BR-8 (`409` if another writer got there first), and confirms that the items are MATCHED before the exception is RESOLVED. |
 | BR-13 | **Auditability.** Each exception keeps the agent's own proposal, whether the rules accepted it and why, and the proposal that will be executed. |
+| BR-14 | **Runs over several items.** When one settlement event or one ledger posting of a run fails, the run finishes the others and reports each failed key with a message (the event id or line id, and the kind of error, never its content). The feed cursor does not move past a run with a failed event, so the event is read again. |
 
 ### States
 
@@ -98,7 +99,8 @@ exception:  OPEN ──► RESOLVED | WAITING_REMITTANCE
 | Method and path | Purpose and responses |
 |---|---|
 | `POST /api/v1/statements` — body: JSON array of bank lines | `202` `{mode, results}`. `mode` is `sqs` in AWS (results are `QUEUED`) or `direct` without `QUEUE_URL` (results are the reconciliation outcomes) |
-| `POST /api/v1/settlements/poll` | Poll the settlement feed now: `{ingested}` |
+| `POST /api/v1/settlements/poll` | Poll the settlement feed now: `{ingested}`; with `failed_keys` and `messages` when an event failed (BR-14) |
+| `POST /api/v1/ledger/retry` | Retry pending ledger postings: `{posted}`; with `failed_keys` and `messages` when a posting failed (BR-14) |
 | `GET /api/v1/lines/{line_id}` | `200` the stored line · `404` |
 | `GET /api/v1/exceptions?status=OPEN` | Exception cases, optionally by status |
 | `POST /api/v1/exceptions/{line_id}/accept` | `200` `{line_id, status, resolution}` · `422` refused by the rules or no open exception · `409` concurrent change |
@@ -109,7 +111,7 @@ exception:  OPEN ──► RESOLVED | WAITING_REMITTANCE
 | Event | Handling |
 |---|---|
 | SQS batch (`eventSource` `aws:sqs`) | Each record is one bank line. A failing record is reported in `batchItemFailures` and retried alone; after `max_receive_count` (5) it moves to the DLQ. |
-| EventBridge scheduled event (`source` `aws.events`) | `poll_settlements()` |
+| EventBridge scheduled event (`source` `aws.events`) | Poll the feed, retry pending ledger postings and reconcile the dead letters. A failed item is reported under `ingest_failures` or `ledger_failures` (BR-14) |
 | Anything else | API Gateway request through Mangum |
 
 ### 4.3 Contracts
@@ -189,6 +191,7 @@ Every criterion is an automated test that CI runs.
 | AC-16 | The events the tests use satisfy the vendored settlement contract; statement examples and serialised lines satisfy the statement contract | `test_contracts.py`; CI `contract-drift` |
 | AC-17 | AWS Terraform passes `fmt`, `validate` and `terraform test` with a mock provider (DynamoDB keys and PITR, handler, tenant, schedule, partial batch failures, DLQ retention) | CI `terraform` |
 | AC-18 | `terraform apply` creates the stack on moto (18 resources), the real handler reconciles a line through the created queue and table, and `terraform destroy` removes it | CI `terraform-apply-moto` (`SMOKE PASSED`) |
+| AC-19 | A run over several items finishes the others when one fails, reports the failed keys with a message each, and keeps the feed cursor until every event of the page is ingested | `test_partial_runs.py` |
 
 ---
 

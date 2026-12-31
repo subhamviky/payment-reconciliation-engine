@@ -2,6 +2,11 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 31 December 2026: the gate will block
+### Changed
+- **From 14 January 2027 the `aidlc-verify` gate fails a pull request** whose changed Python functions miss the coding standard (`enforcement = "block"`). Until then it reports, as before.
+- The gate moves to A2C v1.24.0. `specs-ci` runs on every pull request, so it can be made a required check.
+
 ## 31 December 2026
 ### Changed
 - **One failed item no longer stops a run** (BR-14). The settlement poll and the ledger retry finish the other items and report the failed keys with a message each; the feed cursor stays while an event of the page fails. Before, the first failure ended the run with an error: now the scheduled run succeeds, so watch the error log and the `ingest_failures` and `ledger_failures` of its answer. Without a failure the answers are as before.

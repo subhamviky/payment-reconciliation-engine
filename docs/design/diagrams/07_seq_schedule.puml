@@ -10,23 +10,29 @@ participant "settlement-service" as X
 participant "BankLineConsumer\n(reconcile)" as C
 participant "SQS DLQ" as Q
 E -> L : event source aws.events
-L -> S : poll_settlements()
+L -> S : run_scheduled()
+S -> S : poll_settlements()
 S -> D : get_cursor(tenant)
 S -> X : GET /api/v1/events?afterSequence=n (breaker + retry)
 loop each settlement.completed
   S -> D : add_open_item (attribute_not_exists): once per settlement_id
+  note right: an event that fails is reported;\nthe others still run (BR-14)
 end
-S -> D : advance_cursor(old, new) (conditional)
-L -> S : retry_ledger_postings()
+opt no event failed
+  S -> D : advance_cursor(old, new) (conditional)
+end
+S -> S : retry_ledger_postings()
 S -> D : acquire lease ledger-retry#tenant (60 s)
 alt lease held elsewhere
-  S --> L : 0 (posts nothing)
+  S -> S : posts nothing
 else acquired
   loop each PENDING posting
     S -> X : POST adjustments (same Idempotency-Key)
+    note right: a case that fails is reported;\nthe others still run (BR-14)
   end
   S -> D : release lease
 end
+S --> L : ingested, ledger_posted (and the failures)
 L -> C : reconcile(dlq) under the lease
 loop each dead letter
   C -> S : outcome_of(line_id) (confirm)

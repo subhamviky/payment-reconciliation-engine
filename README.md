@@ -88,7 +88,7 @@ Verified in CI (`reconciliation-ci`) on every push: the test suite (DynamoDB and
 
 ## How code is written here
 
-Work is spec first: a change of behaviour starts with its requirement or invariant and its test. Methods take request data as parameters (`ctx` and typed state), never from `self`, and names follow one convention, set in [`coding_convention.toml`](reconciliation-service/coding_convention.toml) (`e2a-default`, `warn`). The [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) applies to new and changed code; existing code is not renamed on the way. The pull request gate checks changed Python functions against it and warns; it does not block.
+Work is spec first: a change of behaviour starts with its requirement or invariant and its test. Methods take request data as parameters (`ctx` and typed state), never from `self`, and names follow one convention, set in [`coding_convention.toml`](reconciliation-service/coding_convention.toml) (`e2a-default`, `block` from 14 January 2027). The [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) applies to new and changed code; existing code is not renamed on the way. The pull request gate checks changed Python functions against it: until 14 January 2027 it warns, and from then it fails the pull request.
 
 ## Skills
 

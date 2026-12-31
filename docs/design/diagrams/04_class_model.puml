@@ -11,15 +11,19 @@ package "e2a / e2a_adapters / DSA (installed)" #F7F7F7 {
   class DSAFacade <<DSA>>
 }
 class ReconciliationService {
-  +poll_settlements(): int
+  +poll_settlements(): RunResult
   +ingest_settlement_event(event): bool
   +reconcile(line): dict
   +process_line(line): dict
   +outcome_of(line_id): dict?
   +validate(line, case, proposal): (bool, str)
   +accept(line_id): dict
-  +retry_ledger_postings(): int
+  +retry_ledger_postings(): RunResult
+  +run_scheduled(): dict
   +exceptions(status?): list
+}
+class RunResult <<frozen dataclass>> {
+  data, failed_keys, messages
 }
 class Matcher {
   +decide(line, items): MatchDecision
@@ -58,6 +62,7 @@ ReconciliationService --> ReconRepository
 ReconciliationService --> Matcher
 ReconciliationService --> ExceptionTriageAgent
 ExceptionTriageAgent ..> TriageState
+ReconciliationService ..> RunResult
 ReconciliationService --> HttpSettlementFeed
 ReconciliationService --> HttpSettlementLedger
 ReconciliationService --> DynamoDBIdempotencyStore : claims

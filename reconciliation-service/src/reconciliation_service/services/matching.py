@@ -59,9 +59,9 @@ class Matcher:
         return MatchDecision("SUBSET", [candidates[i] for i in result.data],
                              reason=f"{len(result.data)} open items add up to the amount")
 
-    def nearest(self, amount: Decimal, items: List[OpenItem], count: int = 3) -> List[OpenItem]:
+    def nearest(self, amount: Decimal, open_item_list: List[OpenItem], count: int = 3) -> List[OpenItem]:
         """Open items with the closest amounts (DSA LOWER_BOUND on the sorted amounts)."""
-        ordered = sorted(items, key=lambda i: i.amount)
+        ordered = sorted(open_item_list, key=lambda i: i.amount)
         if not ordered:
             return []
         index = self.dsa.execute(structure_type="SEQUENCE", capability="SEARCH", operation="LOWER_BOUND",
@@ -77,10 +77,10 @@ def payment_keys(line: Dict) -> list:
     return [("txn", line["bank_txn_id"]), ("fields",) + tuple(str(line.get(f)) for f in fields)]
 
 
-def duplicate_of(new_line: Dict, existing: List[Dict], dsa: DSAFacade = None) -> Optional[str]:
+def duplicate_of(new_line: Dict, line_list: List[Dict], dsa: Optional[DSAFacade] = None) -> Optional[str]:
     """The earliest existing line in the new line's duplicate group (DSA GROUP_BY_KEYS), if any."""
     dsa = dsa or DSAFacade()
-    lines = [l for l in existing if l["line_id"] != new_line["line_id"]] + [new_line]
+    lines = [l for l in line_list if l["line_id"] != new_line["line_id"]] + [new_line]
     groups = dsa.execute(structure_type="UNION_FIND", capability="MUTATION", operation="GROUP_BY_KEYS",
                          state=UnionFindState(), elements=lines, keys=payment_keys,
                          element_id=lambda l: l["line_id"]).data

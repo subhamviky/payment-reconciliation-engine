@@ -20,6 +20,7 @@ from e2a_simulated_llm import SimulatedLLMService
 
 from ..agents.exception_triage_agent import ExceptionTriageAgent
 from ..models.records import BankLine, ExceptionCase, OpenItem, Proposal
+from ..models.state import TriageState
 from .ledger_client import SettlementLedger, adjustment_request
 from .matching import Matcher, duplicate_of
 from .repository import ReconRepository
@@ -150,7 +151,7 @@ class ReconciliationService:
     # ------------------------------------------------------------ exceptions
     def _exception(self, line: BankLine, kind: str, detail: str, candidates: List[OpenItem],
                    duplicate: Optional[str] = None) -> Dict:
-        state = {"tenant_id": self.tenant, "kind": kind, "detail": detail,
+        state: TriageState = {"tenant_id": self.tenant, "kind": kind, "detail": detail,
                  "line": line.model_dump(mode="json"),
                  "candidates": [c.model_dump(mode="json") for c in candidates]}
         config = {"llm_service": self.llm, "min_confidence": 0.5, "max_latency": 5.0}
@@ -262,7 +263,7 @@ class ReconciliationService:
             self.repo.set_line_status(self.tenant, line_id, "ADJUSTED")
         return self._resolution(case, replayed=False)
 
-    def _consume_open_item(self, line_id: str, settlement_id: str, row: Dict) -> bool:
+    def _consume_open_item(self, line_id: str, settlement_id: str, adjustment: Dict) -> bool:
         """The adjusted settlement's open item is matched to the line, as accept() does for its own proposal, so it
         stops being a candidate for later lines. Without this the item stayed OPEN forever, open items piled up, and a
         later line was offered the oldest of them instead of its own settlement (found by the cloud scenario).
@@ -274,7 +275,7 @@ class ReconciliationService:
         item = self.repo.get_open_item(self.tenant, line.counterparty_account, settlement_id)
         if item is None or item.status != "OPEN":
             return False
-        if not self.repo.match(self.tenant, line, [item], "ADJUSTMENT", Decimal(str(row.get("amount")))):
+        if not self.repo.match(self.tenant, line, [item], "ADJUSTMENT", Decimal(str(adjustment.get("amount")))):
             raise ConcurrentChange("the settlement's open item changed; try again")
         return True
 
@@ -313,8 +314,8 @@ class ReconciliationService:
         return [c for c in cases if status is None or c.status == status]
 
 
-def _plain(result: Optional[Dict]) -> Optional[Dict]:
+def _plain(claim_result: Optional[Dict]) -> Optional[Dict]:
     """A stored claim result without the consumer's physical_success flag."""
-    if result is None:
+    if claim_result is None:
         return None
-    return {k: v for k, v in result.items() if k != "physical_success"}
+    return {k: v for k, v in claim_result.items() if k != "physical_success"}

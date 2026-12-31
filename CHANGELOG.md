@@ -3,6 +3,10 @@
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
 ## 31 December 2026
+### Changed
+- The triage agent's run state is typed (`TriageState`), and its hooks have complete types. Names that did not follow the coding standard are renamed: `Matcher.nearest(open_item_list)`, `duplicate_of(line_list)`, both repositories' `add_open_item(open_item)` and `match(open_item_list)`, and four private helpers. No behaviour, stored key, field, API or event changed.
+- The `aidlc-verify` workflow moves to A2C v1.22.1, so the gate now checks changed Python functions against `coding_convention.toml` (`warn`). `aidlc-scaffold` stays on v1.21.0.
+
 ### Added
 - `reconciliation-service/coding_convention.toml` (`e2a-default`, `warn`) and the rules of the [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) in `AGENTS.md`, the README and the design document. No service code changed, and nothing is checked against the convention yet.
 - `tests/test_stored_contracts.py`: stored keys, document ids, field names, idempotency keys, the bank line fingerprint and the triage agent's state fields, compared with literal values.

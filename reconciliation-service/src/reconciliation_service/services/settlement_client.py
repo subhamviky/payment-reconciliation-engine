@@ -30,10 +30,6 @@ class HttpSettlementFeed:
         return call_with_resilience(call, self._breaker, self._budget, idempotent=True)   # GET
 
 
-def events_from(feed: Dict[str, Any]) -> List[Dict[str, Any]]:
-    return [item["event"] for item in feed.get("events", [])]
-
-
 def auth_headers(credentials, target: str) -> Dict[str, str]:
     """This service's token for a call to `target`, or nothing when no credentials are configured."""
     return credentials.headers(target) if credentials is not None else {}

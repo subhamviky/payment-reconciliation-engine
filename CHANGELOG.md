@@ -2,6 +2,10 @@
 
 Newest first. [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 1 January 2027
+### Changed
+- Move A2C reusable workflows (`aidlc-scaffold.yml`, `aidlc-verify.yml`) to `v1.25.0`.
+
 ## 31 December 2026: CODEOWNERS
 ### Added
 - `.github/CODEOWNERS` (`* @subhamviky`) so changes to `coding_convention.toml`, CI and service files require owner review when enabled in a branch ruleset.
